@@ -50,6 +50,12 @@ measurable value.
   with real-time KPIs used across a 500-person company; led a team of 4 developers and
   designers.
 
+## Projects
+
+- [Sport Adviser](https://sportadviser.co.uk/): Garmin data for your AI assistant: an MCP server that reads workouts, sleep and recovery and sends workouts to the watch; web portal and Telegram bot.
+- [Novella](https://novella.observer/): EU legislation monitoring: a library of laws with every edition archived, translation and a view of what changed.
+- [Specchietto.store](https://specchietto.store/): Online store for car mirrors in Italy with a WhatsApp sales channel: an AI assistant identifies the car and matches the right part.
+
 ## Education
 
 - **MBA** — Moscow International Higher Business School (MIRBIS)
@@ -92,6 +98,8 @@ styles.css                 App + fallback styles
 src/app.js                 Source of truth — edit here
 dist/app.js                Built bundle (ES5 + polyfills, minified, obfuscated) — generated
 cv_yura_yurev_2026.pdf      CV served by the `cv` command
+projects/index.html        Static, crawlable projects page (keep in sync with projectsLines in src/app.js)
+robots.txt, sitemap.xml    Search engine hints (llms.txt for AI assistants)
 CNAME                      Custom domain for GitHub Pages (yurev.uk)
 .nojekyll                  Serve files as-is (disable Jekyll processing)
 rollup.config.mjs          Build pipeline

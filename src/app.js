@@ -562,6 +562,8 @@ class TerminalCard extends React.Component {
       { kind:'blank' },
       { kind:'chips', items:['AWS','PHP','JavaScript','Go','Symfony','Laravel','React'] },
       { kind:'blank' },
+      { kind:'link', text:'→ live projects: Sport Adviser · Novella · Specchietto', href:'/projects/' },
+      { kind:'blank' },
       { kind:'dim', text:"Select a command below, tap it, or type it and press Enter." },
       { kind:'blank' },
       { kind:'menu' },
@@ -640,8 +642,14 @@ class TerminalCard extends React.Component {
   }
 
   projectsLines() {
-    const p = (name, desc, tags) => ({ kind:'proj', name, desc, tags });
+    const p = (name, desc, tags, href) => ({ kind:'proj', name, desc, tags, href });
     return [
+      { kind:'head', text:'live projects — built in 2026' },
+      p("sportadviser.co.uk", "Garmin data for your AI assistant: an MCP server that reads workouts, sleep and recovery and sends workouts to the watch; web portal and Telegram bot", "[Laravel · MCP · LLM]", "https://sportadviser.co.uk/"),
+      p("novella.observer", "EU legislation monitoring: a library of laws with every edition archived, translation and a view of what changed", "[Laravel · pgvector · AI]", "https://novella.observer/"),
+      p("specchietto.store", "online store for car mirrors in Italy with a WhatsApp sales channel: an AI assistant identifies the car and matches the right part", "[Laravel · Stripe · Twilio]", "https://specchietto.store/"),
+      { kind:'link', text:'→ project pages', href:'/projects/' },
+      { kind:'blank' },
       { kind:'head', text:'selected work — 10 years, from landing pages to platforms' },
       { kind:'dim', text:'a cross-section by type of work, not a full list — ask me about any of these.' },
       { kind:'blank' },
@@ -769,7 +777,8 @@ class TerminalCard extends React.Component {
       // On a phone each project stacks — name, description, tags — rather than
       // fighting for a 168px + 210px two-column row that does not exist.
       case 'proj': return h('div', { key:k, style:{ display:'flex', gap: narrow ? 2 : 12, lineHeight:1.85, flexWrap:'wrap', margin: narrow ? '12px 0' : '7px 0' } },
-        h('span', { style:{ color:C.green, minWidth: narrow ? '100%' : 168, display:'inline-block' } }, l.name),
+        h('span', { style:{ color:C.green, minWidth: narrow ? '100%' : 168, display:'inline-block' } },
+          l.href ? h('a', { href:l.href, target:'_blank', rel:'noopener', onClick:(e)=>e.stopPropagation(), style:{ color:C.green, borderBottom:`1px dashed ${C.green}` } }, l.name) : l.name),
         h('span', { style:{ color:C.text, flex:1, minWidth: narrow ? '100%' : 210, textWrap:'pretty' } }, l.desc),
         h('span', { style:{ color:C.dim, fontSize:12.5 } }, l.tags));
       case 'link': return h('div', { key:k, style:{ margin:'8px 0' } },

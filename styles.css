@@ -34,6 +34,7 @@ input.term-input{ background:transparent; border:0; outline:none; caret-color:tr
 .nojs-body{ padding:26px 30px; line-height:1.9; }
 .nojs-body h1{ margin:0 0 2px; font-size:20px; color:#57d9a3; letter-spacing:.02em; }
 .nojs-body .role{ color:#f0c674; font-size:13px; text-transform:uppercase; letter-spacing:.12em; margin-bottom:14px; }
+.nojs-body h2{ margin:22px 0 0; font-size:16px; }
 .nojs-body p{ margin:10px 0; color:#cdd6e4; max-width:600px; }
 .nojs-body .kv{ display:flex; gap:14px; }
 .nojs-body .kv b{ color:#5c6a7a; font-weight:400; min-width:96px; display:inline-block; }
