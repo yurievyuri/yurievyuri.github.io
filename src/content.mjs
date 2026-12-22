@@ -11,6 +11,7 @@ export const site = {
 
 export const person = {
   name: 'Yura Yurev',
+  altNames: ['Yuri Yuriev'],
   role: 'Senior Full-Stack Engineer',
   stack: 'PHP (Symfony · Laravel) · JavaScript · AWS',
   linkedin: 'https://www.linkedin.com/in/yura-yurev-67a685182/',
@@ -18,6 +19,7 @@ export const person = {
   summary: 'Yura Yurev is a senior full-stack engineer and CRM specialist based in London, UK, with 10+ years of experience building CRM platforms, fitting them into how a business works, and connecting them with telephony, messaging, ERP and back-office systems for organisations across the US, UAE and UK.',
   detail: 'The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next.js), Go and AWS. Recent work centres on AI products: MCP servers, LLM integration and multi-provider model routing. An MBA and an economics degree back the engineering with a business view.',
   facts: [
+    ['Name', 'Yura Yurev, also spelled Yuri Yuriev'],
     ['Role', 'Senior Full-Stack Engineer'],
     ['Location', 'London, UK (SE22)'],
     ['Experience', '10+ years'],

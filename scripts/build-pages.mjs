@@ -13,7 +13,7 @@ const ld = (graph) => `<script type="application/ld+json">\n${JSON.stringify({ '
 
 /* ---------- structured data ---------- */
 const personLd = {
-  '@type': 'Person', ...ME, name: person.name, givenName: 'Yura', familyName: 'Yurev', url: `${U}/`,
+  '@type': 'Person', ...ME, name: person.name, alternateName: person.altNames, givenName: 'Yura', familyName: 'Yurev', url: `${U}/`,
   jobTitle: person.role, description: person.summary,
   address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' },
   worksFor: { '@type': 'Organization', name: experience[0].company, url: experience[0].url },
@@ -159,6 +159,7 @@ writeFileSync('cv/index.html', page({
     { '@type': 'ProfilePage', '@id': `${U}/cv/`, url: `${U}/cv/`, name: `CV of ${person.name}`, dateModified: site.updated, isPartOf: { '@id': websiteLd['@id'] }, mainEntity: ME },
     websiteLd, personLd, crumbs('CV', '/cv/')],
   body: `<h1>CV: ${person.name}</h1>
+<p class="meta">Also spelled ${person.altNames.join(', ')}</p>
 <p class="lead">${person.role} · ${person.stack}</p>
 <p>${esc(person.summary)} ${esc(person.detail)}</p>
 <p><a href="${site.pdf}">Download the CV as PDF</a></p>
