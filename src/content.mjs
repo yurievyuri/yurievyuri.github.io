@@ -1,0 +1,163 @@
+// Single source of truth for everything that is published as text: the terminal
+// (src/app.js) and the static pages, JSON-LD, sitemap and llms files
+// (scripts/build-pages.mjs). Edit here, then run `npm run build`.
+// Phone and email are left out on purpose: the terminal protects them from scrapers.
+
+export const site = {
+  url: 'https://yurev.uk',
+  updated: '2026-12-22',               // bump when the content changes
+  pdf: '/cv_yura_yurev_2026.pdf',
+};
+
+export const person = {
+  name: 'Yura Yurev',
+  role: 'Senior Full-Stack Engineer',
+  stack: 'PHP (Symfony · Laravel) · JavaScript · AWS',
+  linkedin: 'https://www.linkedin.com/in/yura-yurev-67a685182/',
+  github: 'https://github.com/yurievyuri',
+  summary: 'Yura Yurev is a senior full-stack engineer based in London, UK, with 10+ years of experience building CRM platforms, dashboards, back-office systems and third-party integrations for organisations across the US, UAE and UK.',
+  detail: 'The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next.js), Go and AWS. Recent work centres on AI products: MCP servers, LLM integration and multi-provider model routing. An MBA and an economics degree back the engineering with a business view.',
+  facts: [
+    ['Role', 'Senior Full-Stack Engineer'],
+    ['Location', 'London, UK (SE22)'],
+    ['Experience', '10+ years'],
+    ['Current job', 'Senior Developer at Currency Solutions, since July 2023'],
+    ['Core stack', 'PHP, Symfony, Laravel, JavaScript, TypeScript, React, Next.js, Go, AWS'],
+    ['Own products', 'Sport Adviser, Novella'],
+    ['Languages', 'English (full working proficiency), Russian (native)'],
+  ],
+  knowsAbout: ['PHP', 'Symfony', 'Laravel', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Go', 'Amazon Web Services', 'Bitrix24', 'CRM development', 'Asterisk telephony', 'Model Context Protocol (MCP)', 'LLM integration', 'Legacy modernisation', 'Domain-Driven Design', 'Technical SEO'],
+};
+
+export const projects = [
+  {
+    id: 'sport-adviser', name: 'Sport Adviser', url: 'https://sportadviser.co.uk/', domain: 'sportadviser.co.uk',
+    kind: 'Own product', what: 'Garmin MCP server for AI assistants',
+    short: 'Garmin data for your AI assistant: an MCP server that reads workouts, sleep and recovery and sends workouts to the watch; web portal and Telegram bot',
+    tags: ['Laravel', 'MCP', 'LLM'],
+    intro: 'Sport Adviser is an MCP server that connects Garmin data to ChatGPT, Claude, Gemini and other AI assistants. Athletes and coaches ask about workouts, sleep and recovery, and send new workouts to the watch.',
+    points: [
+      'MCP server built from scratch: about 70 tools behind access control and a versioned contract, with a consent-scoped coach mode.',
+      'Model-routing layer with provider failover, a model per task, budgets, bring-your-own-key and a redacted call log.',
+      'Session reviews scored by a second model, and training hypotheses checked against the athlete\'s own data.',
+      'Workouts generated in Garmin\'s format and pushed to the device only after the athlete confirms.',
+      'About 16,000 automated tests, mutation testing and a live run before every release.',
+    ],
+  },
+  {
+    id: 'novella', name: 'Novella', url: 'https://novella.observer/', domain: 'novella.observer',
+    kind: 'Own product, since September 2026', what: 'EU legislation monitoring platform',
+    short: 'EU legislation monitoring: a library of laws with every edition archived, translation and a view of what changed',
+    tags: ['Laravel', 'pgvector', 'AI'],
+    intro: 'Novella tracks the laws of European Union countries and how EU directives are put into them. It keeps every edition of a document, translates it and shows what changed. It is made for compliance specialists, lawyers and companies working in several EU countries.',
+    points: [
+      'AI in the document pipeline: translation, semantic search, and links between documents checked by AI with quoted evidence.',
+      'Built single-handedly, from first commit to working production in 3 months, on Laravel 13, PostgreSQL with pgvector and Filament.',
+      'Architecture boundaries enforced by automated tests rather than agreements.',
+      'Unit, property-based, mutation, integration and contract tests chosen by risk zone.',
+    ],
+  },
+  {
+    id: 'specchietto', name: 'Specchietto.store', url: 'https://specchietto.store/', domain: 'specchietto.store',
+    kind: 'Built for Tutto Per Quattro, Turin, September to November 2026', what: 'Car mirror store with a WhatsApp AI assistant',
+    short: 'online store for car mirrors in Italy with a WhatsApp sales channel: an AI assistant identifies the car and matches the right part',
+    tags: ['Laravel', 'Stripe', 'Twilio'],
+    intro: 'Specchietto.store sells car mirrors, mirror glass and covers across Italy. Its WhatsApp sales channel uses an AI assistant that identifies the car from a plate number or a photo of the registration document, matches the mirror, creates the order and sends a payment link.',
+    points: [
+      'Unified WhatsApp inbox (Twilio) for operators, with a customer card and an order builder; complex cases go to a person.',
+      'Part-to-vehicle matching data extracted with LLMs for about 7,700 parts, with human review of AI suggestions.',
+      '10,000-page store in three languages with server-side rendering, schema.org data, llms.txt and a Google Merchant Center feed.',
+      'Stripe checkout, shipping rates, click-and-collect and Italian and EU compliance.',
+    ],
+  },
+];
+
+export const skills = [
+  ['Languages', ['PHP', 'Go', 'JavaScript (ES6+)', 'TypeScript']],
+  ['Frameworks', ['Symfony', 'Laravel', 'Filament', 'Livewire', 'Horizon', 'Octane', 'Bitrix24', 'React', 'Next.js', 'Electron']],
+  ['Cloud / AWS', ['EC2', 'RDS', 'SQS', 'EventBridge', 'CloudWatch', 'Lambda', 'Step Functions']],
+  ['DevOps & Infra', ['Docker', 'Cloudflare', 'Linux', 'Nginx', 'GitLab CI/CD', 'Git/GitFlow', 'Asterisk/FreePBX', 'WebRTC']],
+  ['Data', ['MySQL', 'PostgreSQL (pgvector)', 'Redis']],
+  ['Testing', ['PHPUnit', 'Pest', 'Playwright (e2e)', 'Architecture tests', 'Mutation', 'Property-based', 'Contract tests', 'X-Debug']],
+  ['E-commerce & SEO', ['Stripe', 'WhatsApp Business API (Twilio)', 'Technical SEO', 'schema.org/JSON-LD', 'AEO/GEO', 'llms.txt', 'Google Merchant Center']],
+  ['Practices', ['OOP', 'SOLID', 'DDD', 'ORM', 'TDD', 'CI/CD', 'Refactoring', 'Legacy modernisation', 'Blue/Green', 'REST API', 'Agile/Scrum']],
+  ['AI & LLM', ['LLM integration', 'MCP servers', 'Multi-provider model routing', 'AI planning, review & verification (Claude Code, Codex)']],
+];
+
+export const experience = [
+  {
+    role: 'Senior Developer', company: 'Currency Solutions', url: 'https://currencysolutions.com', place: 'London, UK', dates: 'Jul 2023 – Present',
+    points: [
+      'Rebuilt the company\'s telephony: re-engineered Asterisk and the PBX and joined calls, routing and customer records in one in-house platform.',
+      'Designed and built CS Phone, a cross-platform desktop softphone (Electron, WebRTC) with live CRM data on the call card.',
+      'Integrated WhatsApp Business into the CRM through the Twilio API, within template and 24-hour-window rules.',
+      'Established Symfony as the core of the CRM platform: dependency injection, queues and a structured service layer.',
+      'Migrated core systems to AWS with GitLab CI pipelines and zero-downtime blue/green deployments.',
+      'Developed a Go service on AWS Lambda that automates file transfers between systems.',
+    ],
+  },
+  {
+    role: 'Full-Stack Developer', company: 'Tutto Per Quattro', url: 'https://specchietto.store', place: 'Turin, Italy (remote, side project)', dates: 'Sep 2026 – Nov 2026',
+    points: ['Designed and built Specchietto.store single-handedly: a WhatsApp sales channel with an AI assistant and an online store for car mirrors.'],
+  },
+  {
+    role: 'Team Lead / Senior Developer (part-time)', company: 'Provident Estate', url: 'https://providentestate.com', place: 'Dubai, UAE (remote)', dates: 'Feb 2024 – Jun 2026',
+    points: [
+      'Led a team of 4 developers and designers: code reviews, sprint planning and engineering standards.',
+      'Migrated the platform from DigitalOcean to AWS (EC2, RDS, SQS, CloudWatch) and set up blue/green releases.',
+      'Built a React/Next.js dashboard with real-time employee KPIs, used across a 500-person company.',
+      'Wrote Go tooling that turned slow manual setup of platform copies into a repeatable process.',
+    ],
+  },
+  {
+    role: 'Full-Stack Developer (PHP/JS)', company: 'ViDa Select', url: 'https://vidaselect.com', place: 'USA (remote)', dates: 'May 2022 – May 2024',
+    points: [
+      'Replaced years of kernel-level hacks with supported, upgrade-safe code.',
+      'Built a task-queue module with RPA that automates back-office processes.',
+      'Set up two-way synchronisation between the CRM and Ontraport.',
+    ],
+  },
+  {
+    role: 'Full-Stack Developer (PHP/JS)', company: 'Medical Solutions JSC', place: 'Moscow, Russia', dates: 'Sep 2019 – May 2022',
+    points: [
+      'Built a custom job queue in pure PHP on Redis.',
+      'Led the move to WhatsApp Business and the launch of a multilingual online store.',
+      'Connected the CRM with open-line messaging, the sales pipeline and the 1C ERP.',
+    ],
+  },
+  {
+    role: 'IT Specialist (PHP/JS, project)', company: 'All Heart Homecare Agency', place: 'Brooklyn, USA (remote)', dates: 'Dec 2019 – Mar 2020',
+    points: ['Built Facebook lead generation into the CRM through Zapier hooks and a custom REST layer.'],
+  },
+  {
+    role: 'CRM Developer (PHP/JS)', company: 'Interunis JSC', place: 'Moscow, Russia', dates: 'Feb 2019 – Sep 2019',
+    points: ['Developed modules for a self-hosted CRM platform for labour-safety control in the extractive industry.'],
+  },
+  {
+    role: 'CRM Programmer', company: 'StoneHedge JSC', place: 'Moscow, Russia', dates: 'Jul 2015 – Oct 2018',
+    points: ['Built CRM modules for a real-estate developer: telephony, omni-channel chat, business processes, a PowerBI API and PDF/SVG price lists.'],
+  },
+  {
+    role: 'Business-Systems Implementation & IT', company: 'various organisations', place: 'Moscow, Russia', dates: '2009 – 2015',
+    points: ['Implemented 1C ERP, first 1C-Bitrix CRM projects and a full DocsVision document-management system.'],
+  },
+  {
+    role: 'Sound Producer', company: 'Extraphone', place: 'Moscow, Russia', dates: '2001 – 2009',
+    points: ['Ran the hardware and software of a major record label\'s in-house studio.'],
+  },
+];
+
+export const education = [
+  ['MBA', 'Moscow International Higher Business School (MIRBIS)'],
+  ['BA, Public & Business Administration', 'RANEPA (Russian Presidential Academy)'],
+  ['BSc, Economics', 'Saratov Socio-Economic Institute (Plekhanov Russian University of Economics)'],
+];
+
+export const faq = [
+  ['Who is Yura Yurev?', person.summary],
+  ['What does Yura Yurev specialise in?', 'Business-critical web applications in PHP (Symfony, Laravel) and JavaScript (React, Next.js): CRM platforms, telephony and WhatsApp integrations, AWS migrations and the modernisation of legacy code. Recent projects add MCP servers and LLM integration.'],
+  ['Which AI products has Yura Yurev built?', 'Sport Adviser (sportadviser.co.uk), a Garmin MCP server for AI assistants; Novella (novella.observer), an EU legislation monitoring platform; and the WhatsApp AI assistant of Specchietto.store, a car mirror store in Italy built for Tutto Per Quattro.'],
+  ['Does Yura Yurev have experience with MCP servers?', 'Yes. The MCP server behind Sport Adviser was built from scratch in Laravel and PHP. It has about 70 tools, access control, a versioned contract and a consent-scoped coach mode.'],
+  ['Where is Yura Yurev based, and is remote work possible?', 'Yura Yurev lives in London, UK, and has worked remotely with companies in the US, the UAE and Italy.'],
+  ['Is Yura Yurev available for work?', 'Yes, for senior full-stack and backend roles. The quickest way to get in touch is LinkedIn (yurev.uk/in); phone and email are in the PDF CV and under the contacts command in the terminal.'],
+];

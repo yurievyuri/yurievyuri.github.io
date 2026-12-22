@@ -1,6 +1,21 @@
 # Yura Yurev
 
-> Senior full-stack engineer in London: PHP (Symfony, Laravel), JavaScript (React, Next.js), Go, AWS. 10+ years.
+> Yura Yurev is a senior full-stack engineer based in London, UK, with 10+ years of experience building CRM platforms, dashboards, back-office systems and third-party integrations for organisations across the US, UAE and UK.
+
+The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next.js), Go and AWS. Recent work centres on AI products: MCP servers, LLM integration and multi-provider model routing. An MBA and an economics degree back the engineering with a business view.
+
+## Pages
+
+- [Profile](https://yurev.uk/): summary, key facts, questions and answers
+- [Projects](https://yurev.uk/projects/): what each product does and how it was built
+- [CV](https://yurev.uk/cv/): all roles, skills and education
+- [Full text](https://yurev.uk/llms-full.txt): everything above in one plain-text file
+
+## Projects
+
+- [Sport Adviser](https://sportadviser.co.uk/): Garmin data for your AI assistant: an MCP server that reads workouts, sleep and recovery and sends workouts to the watch; web portal and Telegram bot.
+- [Novella](https://novella.observer/): EU legislation monitoring: a library of laws with every edition archived, translation and a view of what changed.
+- [Specchietto.store](https://specchietto.store/): Online store for car mirrors in Italy with a WhatsApp sales channel: an AI assistant identifies the car and matches the right part.
 
 ## Skills
 
@@ -14,14 +29,8 @@
 - Practices: OOP, SOLID, DDD, ORM, TDD, CI/CD, Refactoring, Legacy modernisation, Blue/Green, REST API, Agile/Scrum
 - AI & LLM: LLM integration, MCP servers, Multi-provider model routing, AI planning, review & verification (Claude Code, Codex)
 
-## Projects
+## Optional
 
-- [Sport Adviser](https://sportadviser.co.uk/): Garmin data for your AI assistant: an MCP server that reads workouts, sleep and recovery and sends workouts to the watch; web portal and Telegram bot.
-- [Novella](https://novella.observer/): EU legislation monitoring: a library of laws with every edition archived, translation and a view of what changed.
-- [Specchietto.store](https://specchietto.store/): Online store for car mirrors in Italy with a WhatsApp sales channel: an AI assistant identifies the car and matches the right part.
-
-## More
-
-- [Project pages](https://yurev.uk/projects/)
-- [CV (PDF)](https://yurev.uk/cv_yura_yurev_2026.pdf)
-- [LinkedIn](https://yurev.uk/in)
+- [CV as PDF](https://yurev.uk/cv_yura_yurev_2026.pdf)
+- [LinkedIn](https://www.linkedin.com/in/yura-yurev-67a685182/)
+- [GitHub](https://github.com/yurievyuri)

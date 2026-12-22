@@ -4,7 +4,9 @@
   "private": true,
   "description": "Yura Yurev — interactive terminal business card",
   "scripts": {
-    "build": "rollup -c",
+    "build": "rollup -c && npm run pages",
+    "pages": "node scripts/build-pages.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "watch": "rollup -c -w"
   },
   "devDependencies": {

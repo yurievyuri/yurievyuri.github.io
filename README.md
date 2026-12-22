@@ -83,7 +83,7 @@ and contacts, or download the CV as a PDF.
 - 🧭 Commands: `about`, `skills`, `experience`, `projects`, `education`, `contacts`, `cv`, `help`, `home`, `clear`
 - 🔢 Shortcuts — `0` home, `1`–`8` run menu items, `↑`/`↓` history, `Tab` autocomplete
 - 📄 One-command CV download (PDF)
-- 🖥️ `<noscript>` fallback — a static card shown when JavaScript is disabled
+- 🔎 Readable HTML under the terminal, plus `/projects/` and `/cv/` — works without JavaScript, for people, search engines and AI assistants
 - ♻️ ES5 build with polyfills for broad browser support
 
 ## Tech stack
@@ -95,13 +95,16 @@ and contacts, or download the CV as a PDF.
 ## Project structure
 
 ```
-index.html                 Shell: fonts, React UMD, styles, <noscript> fallback, bundle
-styles.css                 App + fallback styles
-src/app.js                 Source of truth — edit here
+index.html                 Shell: fonts, React UMD, styles, bundle; text between gen markers is generated
+styles.css                 Terminal + readable page styles
+src/content.mjs            Texts: profile, projects, skills, experience, FAQ — edit here
+src/app.js                 Terminal UI
+scripts/build-pages.mjs    Generates the HTML pages, JSON-LD, sitemap and llms files
+scripts/indexnow.mjs       Notifies Bing/Yandex after a deploy (npm run indexnow)
 dist/app.js                Built bundle (ES5 + polyfills, minified, obfuscated) — generated
 cv_yura_yurev_2026.pdf      CV served by the `cv` command
-projects/index.html        Static, crawlable projects page (keep in sync with projectsLines in src/app.js)
-robots.txt, sitemap.xml    Search engine hints (llms.txt for AI assistants)
+projects/, cv/             Static pages — generated
+sitemap.xml, llms*.txt     For search engines and AI assistants — generated
 CNAME                      Custom domain for GitHub Pages (yurev.uk)
 .nojekyll                  Serve files as-is (disable Jekyll processing)
 rollup.config.mjs          Build pipeline
@@ -112,7 +115,8 @@ babel.config.json          ES5 transpile + core-js usage
 
 ```bash
 npm install        # install build tooling (once)
-npm run build      # src/app.js -> dist/app.js
+npm run build      # dist/app.js + static pages
+npm run pages      # static pages only
 npm run watch      # rebuild on change
 ```
 
@@ -123,7 +127,8 @@ python3 -m http.server 8731
 # open http://localhost:8731/
 ```
 
-> **Note:** after editing `src/app.js`, always rebuild — `index.html` loads `dist/app.js`.
+> **Note:** after editing `src/`, run `npm run build` and commit the result. CI rebuilds only `dist/`,
+> not the static pages. Bump `site.updated` in `src/content.mjs` when texts change.
 
 ## Build pipeline
 

@@ -1,3 +1,5 @@
+import { projects, skills } from './content.mjs';
+
 const h = React.createElement;
 
 // Glyph palette the ANSI hero flickers through while it "boots up" — block/box
@@ -406,7 +408,7 @@ class TerminalCard extends React.Component {
     }
   }
 
-  focusInput = () => { const el = this.inputRef.current; if (el) el.focus(); };
+  focusInput = () => { const el = this.inputRef.current; if (el) el.focus({ preventScroll: true }); };
   scrollTop = () => { const el = this.scrollRef.current; if (el) el.scrollTop = 0; };
   scrollBottom = () => { const el = this.scrollRef.current; if (el) el.scrollTop = el.scrollHeight; };
   onInput = (e) => this.setState({ input: e.target.value });
@@ -467,7 +469,7 @@ class TerminalCard extends React.Component {
         setBar(100);
         this.setState(s => ({ lines: [...s.lines, { kind:'blank' }] }));
         this.print(this.welcomeLines());
-        this.setState({ bootDone: true }, () => this.focusInput());
+        this.setState({ bootDone: true }, () => { if (window.scrollY < 40) this.focusInput(); });
         return;
       }
       const line = seq[i];
@@ -608,15 +610,7 @@ class TerminalCard extends React.Component {
   skillsLines() {
     return [
       { kind:'head', text:'skills' },
-      { kind:'skill', label:"Languages", items:["PHP", "Go", "JavaScript (ES6+)", "TypeScript"] },
-      { kind:'skill', label:"Frameworks", items:["Symfony", "Laravel", "Filament", "Livewire", "Horizon", "Octane", "Bitrix24", "React", "Next.js", "Electron"] },
-      { kind:'skill', label:"Cloud / AWS", items:["EC2", "RDS", "SQS", "EventBridge", "CloudWatch", "Lambda", "Step Functions"] },
-      { kind:'skill', label:"DevOps & Infra", items:["Docker", "Cloudflare", "Linux", "Nginx", "GitLab CI/CD", "Git/GitFlow", "Asterisk/FreePBX", "WebRTC"] },
-      { kind:'skill', label:"Data", items:["MySQL", "PostgreSQL (pgvector)", "Redis"] },
-      { kind:'skill', label:"Testing", items:["PHPUnit", "Pest", "Playwright (e2e)", "Architecture tests", "Mutation", "Property-based", "Contract tests", "X-Debug"] },
-      { kind:'skill', label:"E-commerce & SEO", items:["Stripe", "WhatsApp Business API (Twilio)", "Technical SEO", "schema.org/JSON-LD", "AEO/GEO", "llms.txt", "Google Merchant Center"] },
-      { kind:'skill', label:"Practices", items:["OOP", "SOLID", "DDD", "ORM", "TDD", "CI/CD", "Refactoring", "Legacy modernisation", "Blue/Green", "REST API", "Agile/Scrum"] },
-      { kind:'skill', label:"AI & LLM", items:["LLM integration", "MCP servers", "Multi-provider model routing", "AI planning, review & verification (Claude Code, Codex)"] },
+      ...skills.map(([label, items]) => ({ kind:'skill', label, items })),
     ];
   }
 
@@ -648,9 +642,7 @@ class TerminalCard extends React.Component {
     const p = (name, desc, tags, href) => ({ kind:'proj', name, desc, tags, href });
     return [
       { kind:'head', text:'live projects — built in 2026' },
-      p("sportadviser.co.uk", "Garmin data for your AI assistant: an MCP server that reads workouts, sleep and recovery and sends workouts to the watch; web portal and Telegram bot", "[Laravel · MCP · LLM]", "https://sportadviser.co.uk/"),
-      p("novella.observer", "EU legislation monitoring: a library of laws with every edition archived, translation and a view of what changed", "[Laravel · pgvector · AI]", "https://novella.observer/"),
-      p("specchietto.store", "online store for car mirrors in Italy with a WhatsApp sales channel: an AI assistant identifies the car and matches the right part", "[Laravel · Stripe · Twilio]", "https://specchietto.store/"),
+      ...projects.map((x) => p(x.domain, x.short, '[' + x.tags.join(' · ') + ']', x.url)),
       { kind:'link', text:'→ project pages', href:'/projects/' },
       { kind:'blank' },
       { kind:'head', text:'selected work — 10 years, from landing pages to platforms' },
@@ -708,6 +700,7 @@ class TerminalCard extends React.Component {
       { kind:'head', text:'resume' },
       { kind:'text', text:"Full CV as a PDF — one command, no forms." },
       { kind:'link', text:'↓ download  Yura_Yurev_CV_2026.pdf', href: './' + this.resumeFile, download:'Yura_Yurev_CV_2026.pdf' },
+      { kind:'link', text:'→ read it as a web page', href:'/cv/' },
       { kind:'dim', text:"or grab the highlights with `experience`, `skills` and `projects`." },
     ];
   }
@@ -872,7 +865,8 @@ class TerminalCard extends React.Component {
           promptRow
         ),
         h('div', { style:{ flexShrink:0, padding: narrow ? '8px 12px' : '9px 18px', background:'#0b1016', borderTop:'1px solid #161d26', color:'#5c6a7a', fontSize:11.5, letterSpacing:'.02em', display:'flex', gap: narrow ? 14 : 18, flexWrap:'wrap' } },
-          hints
+          hints,
+          h('a', { key:'profile', href:'#profile', style:{ marginLeft:'auto', color:C.cyan } }, '↓ readable version')
         )
       )
     );
