@@ -1,5 +1,5 @@
 <h1 align="center">Yura Yurev</h1>
-<p align="center"><strong>Senior PHP &amp; JavaScript Developer</strong> · London, SE22 · 10+ years</p>
+<p align="center"><strong>Senior Full-Stack Engineer</strong> · London, SE22 · 10+ years</p>
 <p align="center">
   <a href="https://yurev.uk">yurev.uk</a> ·
   <a href="mailto:yurievyuri@live.com">yurievyuri@live.com</a> ·
@@ -28,12 +28,14 @@ measurable value.
 | Area | Tools |
 |------|-------|
 | **Languages** | PHP · Go · JavaScript (ES6+) · TypeScript |
-| **Frameworks** | Symfony · Laravel · Bitrix24 · React · Next.js |
+| **Frameworks** | Symfony · Laravel · Filament · Livewire · Horizon · Octane · Bitrix24 · React · Next.js · Electron |
 | **Cloud / AWS** | EC2 · RDS · SQS · EventBridge · CloudWatch · Lambda · Step Functions |
-| **DevOps** | Docker · Linux · Nginx · GitLab CI/CD · Git/GitFlow · Asterisk/PBX |
-| **Data** | MySQL · PostgreSQL · Redis · MSSQL |
-| **Testing** | PHPUnit · X-Debug · Playwright (e2e) |
-| **Practices** | OOP · SOLID · DDD · TDD · CI/CD · REST API · Blue/Green · Agile/Scrum · Legacy modernisation |
+| **DevOps & Infra** | Docker · Cloudflare · Linux · Nginx · GitLab CI/CD · Git/GitFlow · Asterisk/FreePBX · WebRTC |
+| **Data** | MySQL · PostgreSQL (pgvector) · Redis |
+| **Testing** | PHPUnit · Pest · Playwright (e2e) · Architecture tests · Mutation · Property-based · Contract tests · X-Debug |
+| **E-commerce & SEO** | Stripe · WhatsApp Business API (Twilio) · Technical SEO · schema.org/JSON-LD · AEO/GEO · llms.txt · Google Merchant Center |
+| **Practices** | OOP · SOLID · DDD · ORM · TDD · CI/CD · Refactoring · Legacy modernisation · Blue/Green · REST API · Agile/Scrum |
+| **AI & LLM** | LLM integration · MCP servers · Multi-provider model routing · AI planning, review & verification (Claude Code, Codex) |
 
 ## Selected experience
 

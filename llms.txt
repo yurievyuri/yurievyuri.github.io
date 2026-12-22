@@ -2,6 +2,18 @@
 
 > Senior full-stack engineer in London: PHP (Symfony, Laravel), JavaScript (React, Next.js), Go, AWS. 10+ years.
 
+## Skills
+
+- Languages: PHP, Go, JavaScript (ES6+), TypeScript
+- Frameworks: Symfony, Laravel, Filament, Livewire, Horizon, Octane, Bitrix24, React, Next.js, Electron
+- Cloud / AWS: EC2, RDS, SQS, EventBridge, CloudWatch, Lambda, Step Functions
+- DevOps & Infra: Docker, Cloudflare, Linux, Nginx, GitLab CI/CD, Git/GitFlow, Asterisk/FreePBX, WebRTC
+- Data: MySQL, PostgreSQL (pgvector), Redis
+- Testing: PHPUnit, Pest, Playwright (e2e), Architecture tests, Mutation, Property-based, Contract tests, X-Debug
+- E-commerce & SEO: Stripe, WhatsApp Business API (Twilio), Technical SEO, schema.org/JSON-LD, AEO/GEO, llms.txt, Google Merchant Center
+- Practices: OOP, SOLID, DDD, ORM, TDD, CI/CD, Refactoring, Legacy modernisation, Blue/Green, REST API, Agile/Scrum
+- AI & LLM: LLM integration, MCP servers, Multi-provider model routing, AI planning, review & verification (Claude Code, Codex)
+
 ## Projects
 
 - [Sport Adviser](https://sportadviser.co.uk/): Garmin data for your AI assistant: an MCP server that reads workouts, sleep and recovery and sends workouts to the watch; web portal and Telegram bot.

@@ -523,7 +523,7 @@ class TerminalCard extends React.Component {
       case 'education': out = this.educationLines(); break;
       case 'contacts': out = this.contactsLines(); break;
       case 'resume': case 'cv': out = this.resumeLines(); break;
-      case 'whoami': out = [{ kind:'text', text:'yura — senior php & javascript developer, london.' }]; break;
+      case 'whoami': out = [{ kind:'text', text:'yura — senior full-stack engineer, london.' }]; break;
       case 'date': out = [{ kind:'dim', text: new Date().toString() }]; break;
       case 'sudo': out = [{ kind:'error', text:'permission denied: nice try 😉' }]; break;
       default: out = [{ kind:'error', text:`command not found: ${cmd}` }, { kind:'dim', text:"type `help` or tap a command below." }]; break;
@@ -558,9 +558,9 @@ class TerminalCard extends React.Component {
     return [
       { kind:'ascii', variants: this.asciiVariants, nonce: ++this.asciiSeq },
       { kind:'blank' },
-      { kind:'dim', text:"Software Developer · London · 10+ years · full-stack" },
+      { kind:'dim', text:"Senior Full-Stack Engineer · London · 10+ years" },
       { kind:'blank' },
-      { kind:'chips', items:['AWS','PHP','JavaScript','Go','Symfony','Laravel','React'] },
+      { kind:'chips', items:['AWS','PHP','JavaScript','Go','Symfony','Laravel','React','MCP'] },
       { kind:'blank' },
       { kind:'link', text:'→ live projects: Sport Adviser · Novella · Specchietto', href:'/projects/' },
       { kind:'blank' },
@@ -575,7 +575,7 @@ class TerminalCard extends React.Component {
     const top = '╭' + '─'.repeat(w) + '╮';
     const bot = '╰' + '─'.repeat(w) + '╯';
     const row = (t) => '│ ' + t.padEnd(w - 2) + ' │';
-    return [{ kind:'banner', text: [top, row('YURA  YUREV'), row('Software Developer'), row('London · 10+ years · full-stack'), bot].join('\n') }];
+    return [{ kind:'banner', text: [top, row('YURA  YUREV'), row('Senior Full-Stack Engineer'), row('London · 10+ years'), bot].join('\n') }];
   }
 
   helpLines() {
@@ -597,7 +597,8 @@ class TerminalCard extends React.Component {
       { kind:'text', text:"Fluent across the modern stack: PHP (Symfony), JavaScript (React/Next.js), AWS and CI/CD. Strong track record modernising legacy applications and turning complex, evolving requirements into scalable, reliable, maintainable software." },
       { kind:'text', text:"A background spanning both business and engineering means I translate business needs into robust technical solutions that deliver measurable value." },
       { kind:'blank' },
-      { kind:'kv', label:'role', value:'Senior PHP & JavaScript Developer' },
+      { kind:'kv', label:'role', value:'Senior Full-Stack Engineer' },
+      { kind:'kv', label:'stack', value:'PHP (Symfony · Laravel) · JavaScript · AWS' },
       { kind:'kv', label:'location', value:'London, SE22' },
       { kind:'kv', label:'focus', value:'CRM · integrations · cloud · legacy modernisation' },
       { kind:'dim', text:"next → try `skills`, `experience` or `projects`" },
@@ -607,13 +608,15 @@ class TerminalCard extends React.Component {
   skillsLines() {
     return [
       { kind:'head', text:'skills' },
-      { kind:'skill', label:'Languages', items:['PHP','Go','JavaScript (ES6+)','TypeScript'] },
-      { kind:'skill', label:'Frameworks', items:['Symfony','Laravel','Bitrix24','React','Next.js'] },
-      { kind:'skill', label:'Cloud / AWS', items:['EC2','RDS','SQS','EventBridge','CloudWatch','Lambda','Step Functions'] },
-      { kind:'skill', label:'DevOps', items:['Docker','Linux','Nginx','GitLab CI/CD','Git/GitFlow','Asterisk/PBX'] },
-      { kind:'skill', label:'Data', items:['MySQL','PostgreSQL','Redis','MSSQL'] },
-      { kind:'skill', label:'Testing', items:['PHPUnit','X-Debug','Playwright (e2e)'] },
-      { kind:'skill', label:'Practices', items:['OOP','SOLID','DDD','TDD','CI/CD','REST API','Blue/Green','Agile/Scrum','Legacy modernisation','AI-assisted dev'] },
+      { kind:'skill', label:"Languages", items:["PHP", "Go", "JavaScript (ES6+)", "TypeScript"] },
+      { kind:'skill', label:"Frameworks", items:["Symfony", "Laravel", "Filament", "Livewire", "Horizon", "Octane", "Bitrix24", "React", "Next.js", "Electron"] },
+      { kind:'skill', label:"Cloud / AWS", items:["EC2", "RDS", "SQS", "EventBridge", "CloudWatch", "Lambda", "Step Functions"] },
+      { kind:'skill', label:"DevOps & Infra", items:["Docker", "Cloudflare", "Linux", "Nginx", "GitLab CI/CD", "Git/GitFlow", "Asterisk/FreePBX", "WebRTC"] },
+      { kind:'skill', label:"Data", items:["MySQL", "PostgreSQL (pgvector)", "Redis"] },
+      { kind:'skill', label:"Testing", items:["PHPUnit", "Pest", "Playwright (e2e)", "Architecture tests", "Mutation", "Property-based", "Contract tests", "X-Debug"] },
+      { kind:'skill', label:"E-commerce & SEO", items:["Stripe", "WhatsApp Business API (Twilio)", "Technical SEO", "schema.org/JSON-LD", "AEO/GEO", "llms.txt", "Google Merchant Center"] },
+      { kind:'skill', label:"Practices", items:["OOP", "SOLID", "DDD", "ORM", "TDD", "CI/CD", "Refactoring", "Legacy modernisation", "Blue/Green", "REST API", "Agile/Scrum"] },
+      { kind:'skill', label:"AI & LLM", items:["LLM integration", "MCP servers", "Multi-provider model routing", "AI planning, review & verification (Claude Code, Codex)"] },
     ];
   }
 
@@ -772,8 +775,8 @@ class TerminalCard extends React.Component {
           h('span', { style:{ minWidth:0, overflowWrap:'anywhere' } }, valNode));
       }
       case 'skill': return h('div', { key:k, style:{ display:'flex', gap: narrow ? 4 : 14, margin:'7px 0', flexWrap:'wrap', alignItems:'baseline' } },
-        h('span', { style:{ color:C.cyan, minWidth: narrow ? '100%' : 118, display:'inline-block', fontWeight:500 } }, l.label),
-        h('div', { style:{ display:'flex', gap:7, flexWrap:'wrap' } }, l.items.map((it,i) => h('span', { key:i, style:{ color:C.text, border:`1px solid ${C.border}`, borderRadius:5, padding:'2px 9px', fontSize:12.5, background:C.chip } }, it))));
+        h('span', { style:{ color:C.cyan, minWidth: narrow ? '100%' : 140, display:'inline-block', fontWeight:500 } }, l.label),
+        h('div', { style:{ display:'flex', gap:7, flexWrap:'wrap', flex:1, minWidth: narrow ? '100%' : 260 } }, l.items.map((it,i) => h('span', { key:i, style:{ color:C.text, border:`1px solid ${C.border}`, borderRadius:5, padding:'2px 9px', fontSize:12.5, background:C.chip } }, it))));
       // On a phone each project stacks — name, description, tags — rather than
       // fighting for a 168px + 210px two-column row that does not exist.
       case 'proj': return h('div', { key:k, style:{ display:'flex', gap: narrow ? 2 : 12, lineHeight:1.85, flexWrap:'wrap', margin: narrow ? '12px 0' : '7px 0' } },
