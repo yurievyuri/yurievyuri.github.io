@@ -1,6 +1,6 @@
 # Yura Yurev
 
-> Yura Yurev is a senior full-stack engineer based in London, UK, with 10+ years of experience building CRM platforms, dashboards, back-office systems and third-party integrations for organisations across the US, UAE and UK.
+> Yura Yurev is a senior full-stack engineer and CRM specialist based in London, UK, with 10+ years of experience building CRM platforms, fitting them into how a business works, and connecting them with telephony, messaging, ERP and back-office systems for organisations across the US, UAE and UK.
 
 The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next.js), Go and AWS. Recent work centres on AI products: MCP servers, LLM integration and multi-provider model routing. An MBA and an economics degree back the engineering with a business view.
 
@@ -8,6 +8,7 @@ The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next
 
 - [Profile](https://yurev.uk/): summary, key facts, questions and answers
 - [Projects](https://yurev.uk/projects/): what each product does and how it was built
+- [CRM](https://yurev.uk/crm/): CRM and Bitrix24 development, integrations and industries
 - [CV](https://yurev.uk/cv/): all roles, skills and education
 - [Full text](https://yurev.uk/llms-full.txt): everything above in one plain-text file
 
@@ -21,6 +22,7 @@ The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next
 
 - Languages: PHP, Go, JavaScript (ES6+), TypeScript
 - Frameworks: Symfony, Laravel, Filament, Livewire, Horizon, Octane, Bitrix24, React, Next.js, Electron
+- CRM & business: Bitrix24, CRM customisation, Telephony in CRM, WhatsApp in CRM, Lead generation, Business processes, RPA, Ontraport, 1C ERP, DocsVision EDMS
 - Cloud / AWS: EC2, RDS, SQS, EventBridge, CloudWatch, Lambda, Step Functions
 - DevOps & Infra: Docker, Cloudflare, Linux, Nginx, GitLab CI/CD, Git/GitFlow, Asterisk/FreePBX, WebRTC
 - Data: MySQL, PostgreSQL (pgvector), Redis

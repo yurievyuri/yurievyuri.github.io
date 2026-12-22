@@ -29,6 +29,7 @@ measurable value.
 |------|-------|
 | **Languages** | PHP · Go · JavaScript (ES6+) · TypeScript |
 | **Frameworks** | Symfony · Laravel · Filament · Livewire · Horizon · Octane · Bitrix24 · React · Next.js · Electron |
+| **CRM & business** | Bitrix24 · CRM customisation · Telephony in CRM · WhatsApp in CRM · Lead generation · Business processes · RPA · Ontraport · 1C ERP · DocsVision EDMS |
 | **Cloud / AWS** | EC2 · RDS · SQS · EventBridge · CloudWatch · Lambda · Step Functions |
 | **DevOps & Infra** | Docker · Cloudflare · Linux · Nginx · GitLab CI/CD · Git/GitFlow · Asterisk/FreePBX · WebRTC |
 | **Data** | MySQL · PostgreSQL (pgvector) · Redis |
@@ -103,7 +104,7 @@ scripts/build-pages.mjs    Generates the HTML pages, JSON-LD, sitemap and llms f
 scripts/indexnow.mjs       Notifies Bing/Yandex after a deploy (npm run indexnow)
 dist/app.js                Built bundle (ES5 + polyfills, minified, obfuscated) — generated
 cv_yura_yurev_2026.pdf      CV served by the `cv` command
-projects/, cv/             Static pages — generated
+projects/, crm/, cv/       Static pages — generated
 sitemap.xml, llms*.txt     For search engines and AI assistants — generated
 CNAME                      Custom domain for GitHub Pages (yurev.uk)
 .nojekyll                  Serve files as-is (disable Jekyll processing)

@@ -1,8 +1,8 @@
 // Generates every crawlable file from src/content.mjs: the readable part of
-// index.html (between the gen markers), /projects/, /cv/, sitemap.xml, llms.txt,
+// index.html (between the gen markers), /projects/, /crm/, /cv/, sitemap.xml, llms.txt,
 // llms-full.txt and the skills/projects blocks of README.md.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { site, person, projects, skills, experience, education, faq } from '../src/content.mjs';
+import { site, person, projects, crm, skills, experience, education, faq } from '../src/content.mjs';
 
 const U = site.url;
 const ME = { '@id': `${U}/#me` };
@@ -35,7 +35,7 @@ const crumbs = (name, path) => ({
 });
 
 /* ---------- shared HTML ---------- */
-const nav = (current) => '<nav class="doc-nav" aria-label="Pages">' + [['/', 'Home'], ['/projects/', 'Projects'], ['/cv/', 'CV'], [site.pdf, 'PDF']]
+const nav = (current) => '<nav class="doc-nav" aria-label="Pages">' + [['/', 'Home'], ['/projects/', 'Projects'], ['/crm/', 'CRM'], ['/cv/', 'CV'], [site.pdf, 'PDF']]
   .map(([href, t]) => (href === current ? `<span aria-current="page">${t}</span>` : `<a href="${href}">${t}</a>`)).join(' ') + '</nav>';
 const skillsTable = `<table>\n${skills.map(([k, v]) => `  <tr><th scope="row">${esc(k)}</th><td>${esc(v.join(', '))}</td></tr>`).join('\n')}\n</table>`;
 const educationHtml = ul(education.map(([d, s]) => `${d}: ${s}`));
@@ -72,8 +72,8 @@ const fill = (name, body) => {
   index = index.replace(re, () => `<!-- gen:${name} -->\n${body}\n<!-- /gen:${name} -->`);
 };
 fill('head', metaTags({
-  title: `${person.name}: ${person.role} in London (PHP, JS, AWS)`,
-  desc: `${person.role} in London with 10+ years in PHP (Symfony, Laravel), JavaScript and AWS. CRM platforms, MCP servers and AI products.`,
+  title: `${person.name}: ${person.role} and CRM Specialist, London`,
+  desc: `${person.role} and CRM specialist in London. 10+ years of CRM development and integration, PHP, JavaScript, AWS, MCP servers and AI products.`,
   path: '/', type: 'profile',
 }) + '\n' + ld([
   websiteLd,
@@ -83,13 +83,17 @@ fill('head', metaTags({
 ]));
 fill('main', `<main class="doc" id="profile">
 ${nav('/')}
-<h1>${person.name}, ${person.role} in London</h1>
+<h1>${person.name}, ${person.role} and CRM Specialist in London</h1>
 <p class="lead">${esc(person.summary)}</p>
 <p>${esc(person.detail)}</p>
 <h2 id="facts">At a glance</h2>
 <table>
 ${person.facts.map(([k, v]) => `  <tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join('\n')}
 </table>
+<h2 id="crm">${crm.title}</h2>
+<p>${esc(crm.intro)}</p>
+${ul(crm.areas.slice(0, 4).map(([k, v]) => `${k}: ${v}`))}
+<p><a href="/crm/">All CRM work, by area and industry</a></p>
 <h2 id="projects">Projects</h2>
 ${projects.map((p) => `<h3><a href="${p.url}">${p.name}</a>: ${esc(p.what)}</h3>\n<p>${esc(p.intro)} <a href="/projects/#${p.id}">How ${p.name} was built</a></p>`).join('\n')}
 <h2 id="experience">Experience</h2>
@@ -172,10 +176,31 @@ ${skillsTable}
 ${educationHtml}`,
 }));
 
+const crmFaq = faq.filter(([q]) => /CRM|Bitrix24/.test(q));
+mkdirSync('crm', { recursive: true });
+writeFileSync('crm/index.html', page({
+  meta: { title: `CRM and Bitrix24 developer in London: ${person.name}`, desc: 'CRM development and integration by Yura Yurev, London: Bitrix24 modules, telephony, WhatsApp Business, ERP exchange, lead generation and process automation.', path: '/crm/', type: 'website' },
+  graph: [
+    { '@type': 'WebPage', '@id': `${U}/crm/`, url: `${U}/crm/`, name: crm.title, dateModified: site.updated, isPartOf: { '@id': websiteLd['@id'] }, about: ME },
+    { '@type': 'Service', '@id': `${U}/crm/#service`, name: crm.title, serviceType: 'CRM development and integration', provider: ME, description: crm.intro },
+    websiteLd, personLd, crumbs('CRM', '/crm/')],
+  body: `<h1>CRM and Bitrix24 development by ${person.name}</h1>
+<p class="lead">${esc(crm.intro)}</p>
+<h2 id="areas">What the work covers</h2>
+${crm.areas.map(([k, v]) => `<h3>${esc(k)}</h3>\n<p>${esc(v)}</p>`).join('\n')}
+<h2 id="industries">Industries and companies</h2>
+<table>
+${crm.industries.map(([k, v]) => `  <tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('\n')}
+</table>
+<h2 id="faq">Questions and answers</h2>
+${crmFaq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}
+<p>Dates and details of every role are in <a href="/cv/">the CV</a>. To talk about a CRM project, write on <a href="${person.linkedin}">LinkedIn</a>.</p>`,
+}));
+
 /* ---------- sitemap and llms files ---------- */
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['/', '/projects/', '/cv/', site.pdf].map((p) => `  <url><loc>${U}${p}</loc><lastmod>${site.updated}</lastmod></url>`).join('\n')}
+${['/', '/projects/', '/crm/', '/cv/', site.pdf].map((p) => `  <url><loc>${U}${p}</loc><lastmod>${site.updated}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 const list = (items) => items.map((i) => `- ${i}`).join('\n');
@@ -186,6 +211,7 @@ writeFileSync('llms.txt', `${head}
 
 - [Profile](${U}/): summary, key facts, questions and answers
 - [Projects](${U}/projects/): what each product does and how it was built
+- [CRM](${U}/crm/): CRM and Bitrix24 development, integrations and industries
 - [CV](${U}/cv/): all roles, skills and education
 - [Full text](${U}/llms-full.txt): everything above in one plain-text file
 
@@ -213,6 +239,16 @@ ${list(person.facts.map(([k, v]) => `${k}: ${v}`))}
 ## Projects
 
 ${projects.map((p) => `### ${p.name}: ${p.what}\n\n${p.url}\n${p.kind}. Stack: ${p.tags.join(', ')}.\n\n${p.intro}\n\n${list(p.points)}`).join('\n\n')}
+
+## ${crm.title}
+
+${crm.intro}
+
+${list(crm.areas.map(([k, v]) => `${k}: ${v}`))}
+
+Industries:
+
+${list(crm.industries.map(([k, v]) => `${k}: ${v}`))}
 
 ## Experience
 

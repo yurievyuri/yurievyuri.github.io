@@ -560,7 +560,7 @@ class TerminalCard extends React.Component {
     return [
       { kind:'ascii', variants: this.asciiVariants, nonce: ++this.asciiSeq },
       { kind:'blank' },
-      { kind:'dim', text:"Senior Full-Stack Engineer · London · 10+ years" },
+      { kind:'dim', text:"Senior Full-Stack Engineer · CRM specialist · London · 10+ years" },
       { kind:'blank' },
       { kind:'chips', items:['AWS','PHP','JavaScript','Go','Symfony','Laravel','React','MCP'] },
       { kind:'blank' },
@@ -596,6 +596,7 @@ class TerminalCard extends React.Component {
       ...this.banner(),
       { kind:'blank' },
       { kind:'text', text:"Senior full-stack developer with 10+ years designing and building business-critical internal web applications — CRM platforms, dashboards, back-office systems and third-party integrations for organisations across the US, UAE and UK." },
+      { kind:'text', text:"CRM is my specialism: 10+ years of custom modules, telephony, WhatsApp, ERP exchange and process automation, always starting from how the business actually works." },
       { kind:'text', text:"Fluent across the modern stack: PHP (Symfony), JavaScript (React/Next.js), AWS and CI/CD. Strong track record modernising legacy applications and turning complex, evolving requirements into scalable, reliable, maintainable software." },
       { kind:'text', text:"A background spanning both business and engineering means I translate business needs into robust technical solutions that deliver measurable value." },
       { kind:'blank' },
@@ -603,6 +604,7 @@ class TerminalCard extends React.Component {
       { kind:'kv', label:'stack', value:'PHP (Symfony · Laravel) · JavaScript · AWS' },
       { kind:'kv', label:'location', value:'London, SE22' },
       { kind:'kv', label:'focus', value:'CRM · integrations · cloud · legacy modernisation' },
+      { kind:'link', text:'→ CRM development & integration', href:'/crm/' },
       { kind:'dim', text:"next → try `skills`, `experience` or `projects`" },
     ];
   }

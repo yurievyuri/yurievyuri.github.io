@@ -1,6 +1,6 @@
 # Yura Yurev
 
-> Yura Yurev is a senior full-stack engineer based in London, UK, with 10+ years of experience building CRM platforms, dashboards, back-office systems and third-party integrations for organisations across the US, UAE and UK.
+> Yura Yurev is a senior full-stack engineer and CRM specialist based in London, UK, with 10+ years of experience building CRM platforms, fitting them into how a business works, and connecting them with telephony, messaging, ERP and back-office systems for organisations across the US, UAE and UK.
 
 The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next.js), Go and AWS. Recent work centres on AI products: MCP servers, LLM integration and multi-provider model routing. An MBA and an economics degree back the engineering with a business view.
 
@@ -12,6 +12,7 @@ Source: https://yurev.uk/ · Updated: 2026-12-22
 - Location: London, UK (SE22)
 - Experience: 10+ years
 - Current job: Senior Developer at Currency Solutions, since July 2023
+- Specialism: CRM development and integration: Bitrix24, telephony, WhatsApp, ERP, process automation
 - Core stack: PHP, Symfony, Laravel, JavaScript, TypeScript, React, Next.js, Go, AWS
 - Own products: Sport Adviser, Novella
 - Languages: English (full working proficiency), Russian (native)
@@ -54,6 +55,27 @@ Specchietto.store sells car mirrors, mirror glass and covers across Italy. Its W
 - Part-to-vehicle matching data extracted with LLMs for about 7,700 parts, with human review of AI suggestions.
 - 10,000-page store in three languages with server-side rendering, schema.org data, llms.txt and a Google Merchant Center feed.
 - Stripe checkout, shipping rates, click-and-collect and Italian and EU compliance.
+
+## CRM development and integration
+
+Yura Yurev has worked on CRM systems for more than 10 years as a developer and, before that, on the business side of implementing them. An MBA and years in management roles mean the work starts from the sales and service process, and the code follows.
+
+- Custom CRM modules: Modules and components on self-hosted CRM platforms such as Bitrix24, built without changing the vendor core, so that updates stay possible.
+- Telephony in the CRM: Asterisk and PBX rebuilt and joined with the CRM: call routing, customer records and a desktop softphone with live CRM data on the call card.
+- WhatsApp and messaging: WhatsApp Business through the Twilio API inside the CRM, with approved templates and the 24-hour window; open-line chat for Viber, Facebook and Instagram.
+- ERP and data exchange: Exchange with 1C ERP, two-way sync with Ontraport, MSSQL sources joined to the CRM and an API for PowerBI.
+- Leads and sales pipeline: Facebook lead generation straight into the CRM and a pipeline from first contact to closed deal.
+- Process automation: Business processes, task queues and RPA that replace manual back-office work, with tests so that failures are visible.
+- Rescue and modernisation: Years of core hacks replaced with supported code; Symfony introduced as the base for new CRM features; migration to AWS with zero-downtime releases.
+
+Industries:
+
+- Currency exchange: Currency Solutions, London: CRM platform, telephony, WhatsApp, AWS
+- Real estate: StoneHedge, Moscow: project management, telephony, chat, viewing tracker and price lists driven by CRM data
+- Medical supply: Medical Solutions, Moscow: custom CRM features, WhatsApp Business, 1C ERP exchange
+- Home care: All Heart Homecare Agency, Brooklyn: Facebook leads and an improved incoming-call popup
+- Industrial safety: Interunis, Moscow: CRM modules for labour-safety control
+- Services: ViDa Select, USA: task queue with RPA, Ontraport sync, upgrade-safe rewrite
 
 ## Experience
 
@@ -133,6 +155,7 @@ Jul 2015 – Oct 2018, Moscow, Russia
 
 - Languages: PHP, Go, JavaScript (ES6+), TypeScript
 - Frameworks: Symfony, Laravel, Filament, Livewire, Horizon, Octane, Bitrix24, React, Next.js, Electron
+- CRM & business: Bitrix24, CRM customisation, Telephony in CRM, WhatsApp in CRM, Lead generation, Business processes, RPA, Ontraport, 1C ERP, DocsVision EDMS
 - Cloud / AWS: EC2, RDS, SQS, EventBridge, CloudWatch, Lambda, Step Functions
 - DevOps & Infra: Docker, Cloudflare, Linux, Nginx, GitLab CI/CD, Git/GitFlow, Asterisk/FreePBX, WebRTC
 - Data: MySQL, PostgreSQL (pgvector), Redis
@@ -151,11 +174,19 @@ Jul 2015 – Oct 2018, Moscow, Russia
 
 ### Who is Yura Yurev?
 
-Yura Yurev is a senior full-stack engineer based in London, UK, with 10+ years of experience building CRM platforms, dashboards, back-office systems and third-party integrations for organisations across the US, UAE and UK.
+Yura Yurev is a senior full-stack engineer and CRM specialist based in London, UK, with 10+ years of experience building CRM platforms, fitting them into how a business works, and connecting them with telephony, messaging, ERP and back-office systems for organisations across the US, UAE and UK.
 
 ### What does Yura Yurev specialise in?
 
 Business-critical web applications in PHP (Symfony, Laravel) and JavaScript (React, Next.js): CRM platforms, telephony and WhatsApp integrations, AWS migrations and the modernisation of legacy code. Recent projects add MCP servers and LLM integration.
+
+### What CRM experience does Yura Yurev have?
+
+More than 10 years of CRM development since 2015, after CRM and ERP implementation work that began in 2009. It covers custom CRM modules, telephony, WhatsApp Business, lead generation, ERP exchange and business-process automation for companies in currency exchange, real estate, medical supply and home care.
+
+### Does Yura Yurev work with Bitrix24?
+
+Yes. Bitrix24 is part of the core skill set, and the first 1C-Bitrix projects date from the 2009 to 2015 period. The approach is upgrade-safe: custom modules and supported APIs instead of changes to the vendor core.
 
 ### Which AI products has Yura Yurev built?
 
