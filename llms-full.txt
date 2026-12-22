@@ -8,7 +8,7 @@ Source: https://yurev.uk/ · Updated: 2026-12-22
 
 ## Key facts
 
-- Name: Yura Yurev, also spelled Yuri Yuriev
+- Name: Yura Yurev, also spelled Yuri Yuriev; in Russian, Юрий Юрьев
 - Role: Senior Full-Stack Engineer
 - Location: London, UK (SE22)
 - Experience: 10+ years
