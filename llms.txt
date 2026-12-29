@@ -18,6 +18,10 @@ The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next
 - [Novella](https://novella.observer/): EU legislation monitoring: a library of laws with every edition archived, translation and a view of what changed.
 - [Specchietto.store](https://specchietto.store/): Online store for car mirrors in Italy with a WhatsApp sales channel: an AI assistant identifies the car and matches the right part.
 
+## Open source
+
+- [Editorial rules for website texts](https://github.com/yurievyuri/website-editorial-rules): Free writing rules and a Claude Code plugin for articles, landing pages and social posts: fact-checking, SEO, GEO, AEO and localization. They work with any AI model or without one.
+
 ## Skills
 
 - Languages: PHP, Go, JavaScript (ES6+), TypeScript

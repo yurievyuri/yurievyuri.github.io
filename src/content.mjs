@@ -5,7 +5,7 @@
 
 export const site = {
   url: 'https://yurev.uk',
-  updated: '2026-12-22',               // bump when the content changes
+  updated: '2026-12-29',               // bump when the content changes
   pdf: '/cv_yura_yurev_2026.pdf',
 };
 
@@ -72,6 +72,16 @@ export const projects = [
       '10,000-page store in three languages with server-side rendering, schema.org data, llms.txt and a Google Merchant Center feed.',
       'Stripe checkout, shipping rates, click-and-collect and Italian and EU compliance.',
     ],
+  },
+];
+
+// Open work: the home page, /projects/ and the llms files.
+export const openSource = [
+  {
+    id: 'website-editorial-rules', name: 'Editorial rules for website texts', url: 'https://github.com/yurievyuri/website-editorial-rules',
+    what: 'writing rules and a Claude Code plugin',
+    intro: 'Free writing rules and a Claude Code plugin for articles, landing pages and social posts: fact-checking, SEO, GEO, AEO and localization. They work with any AI model or without one.',
+    license: 'https://creativecommons.org/licenses/by/4.0/',
   },
 ];
 

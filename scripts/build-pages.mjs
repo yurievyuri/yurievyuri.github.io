@@ -2,7 +2,7 @@
 // index.html (between the gen markers), /projects/, /crm/, /cv/, sitemap.xml, llms.txt,
 // llms-full.txt and the skills/projects blocks of README.md.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { site, person, projects, crm, skills, experience, education, faq } from '../src/content.mjs';
+import { site, person, projects, openSource, crm, skills, experience, education, faq } from '../src/content.mjs';
 
 const U = site.url;
 const ME = { '@id': `${U}/#me` };
@@ -35,6 +35,9 @@ const crumbs = (name, path) => ({
 });
 
 /* ---------- shared HTML ---------- */
+const openLd = openSource.map((o) => ({
+  '@type': 'CreativeWork', '@id': `${U}/projects/#${o.id}`, name: o.name, url: o.url, description: o.intro, author: ME, license: o.license,
+}));
 const nav = (current) => '<nav class="doc-nav" aria-label="Pages">' + [['/', 'Home'], ['/projects/', 'Projects'], ['/crm/', 'CRM'], ['/cv/', 'CV'], [site.pdf, 'PDF']]
   .map(([href, t]) => (href === current ? `<span aria-current="page">${t}</span>` : `<a href="${href}">${t}</a>`)).join(' ') + '</nav>';
 const skillsTable = `<table>\n${skills.map(([k, v]) => `  <tr><th scope="row">${esc(k)}</th><td>${esc(v.join(', '))}</td></tr>`).join('\n')}\n</table>`;
@@ -78,7 +81,7 @@ fill('head', metaTags({
 }) + '\n' + ld([
   websiteLd,
   { '@type': 'ProfilePage', '@id': `${U}/#page`, url: `${U}/`, name: `${person.name}, ${person.role}`, dateModified: site.updated, isPartOf: { '@id': websiteLd['@id'] }, mainEntity: ME },
-  personLd, ...projectLd,
+  personLd, ...projectLd, ...openLd,
   { '@type': 'FAQPage', '@id': `${U}/#faq`, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ]));
 fill('main', `<main class="doc" id="profile">
@@ -96,6 +99,8 @@ ${ul(crm.areas.slice(0, 4).map(([k, v]) => `${k}: ${v}`))}
 <p><a href="/crm/">All CRM work, by area and industry</a></p>
 <h2 id="projects">Projects</h2>
 ${projects.map((p) => `<h3><a href="${p.url}">${p.name}</a>: ${esc(p.what)}</h3>\n<p>${esc(p.intro)} <a href="/projects/#${p.id}">How ${p.name} was built</a></p>`).join('\n')}
+<h2 id="open-source">Open source</h2>
+${openSource.map((o) => `<h3><a href="${o.url}">${o.name}</a>: ${esc(o.what)}</h3>\n<p>${esc(o.intro)}</p>`).join('\n')}
 <h2 id="experience">Experience</h2>
 <ul>
 ${experience.slice(0, 5).map((e) => `  <li><b>${esc(e.role)}, ${esc(e.company)}</b> (${e.dates}). ${esc(e.points[0])}</li>`).join('\n')}
@@ -141,7 +146,7 @@ writeFileSync('projects/index.html', page({
   graph: [
     { '@type': 'CollectionPage', '@id': `${U}/projects/`, url: `${U}/projects/`, name: `Projects by ${person.name}`, dateModified: site.updated, isPartOf: { '@id': websiteLd['@id'] }, about: ME,
       mainEntity: { '@type': 'ItemList', itemListElement: projectLd.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@id': p['@id'] } })) } },
-    websiteLd, personLd, ...projectLd, crumbs('Projects', '/projects/')],
+    websiteLd, personLd, ...projectLd, ...openLd, crumbs('Projects', '/projects/')],
   body: `<h1>Projects by ${person.name}</h1>
 <p class="lead">Three live products designed and built by ${person.name}, ${person.role.toLowerCase()} in London: ${projects.map((p) => p.name).join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
 ${projects.map((p) => `<section id="${p.id}">
@@ -149,6 +154,11 @@ ${projects.map((p) => `<section id="${p.id}">
 <p>${esc(p.intro)}</p>
 ${ul(p.points)}
 <p class="meta">${esc(p.kind)} · ${p.tags.join(', ')} · <a href="${p.url}">${p.domain}</a></p>
+</section>`).join('\n')}
+${openSource.map((o) => `<section id="${o.id}">
+<h2>${o.name}: ${esc(o.what)}</h2>
+<p>${esc(o.intro)}</p>
+<p class="meta">Open source · <a href="${o.url}">GitHub</a></p>
 </section>`).join('\n')}`,
 }));
 
@@ -220,6 +230,10 @@ writeFileSync('llms.txt', `${head}
 
 ${list(projects.map((p) => `[${p.name}](${p.url}): ${cap(p.short)}`))}
 
+## Open source
+
+${list(openSource.map((o) => `[${o.name}](${o.url}): ${o.intro}`))}
+
 ## Skills
 
 ${skillsMd}
@@ -240,6 +254,10 @@ ${list(person.facts.map(([k, v]) => `${k}: ${v}`))}
 ## Projects
 
 ${projects.map((p) => `### ${p.name}: ${p.what}\n\n${p.url}\n${p.kind}. Stack: ${p.tags.join(', ')}.\n\n${p.intro}\n\n${list(p.points)}`).join('\n\n')}
+
+## Open source
+
+${openSource.map((o) => `### ${o.name}: ${o.what}\n\n${o.url}\n\n${o.intro}`).join('\n\n')}
 
 ## ${crm.title}
 
