@@ -83,6 +83,12 @@ export const openSource = [
     intro: 'Free writing rules and a Claude Code plugin for articles, landing pages and social posts: fact-checking, SEO, GEO, AEO and localization. They work with any AI model or without one.',
     license: 'https://creativecommons.org/licenses/by/4.0/',
   },
+  {
+    id: 'claude-starter', name: 'Claude Starter', url: 'https://github.com/yurievyuri/claude-starter',
+    what: 'CLAUDE.md rules for Claude Code',
+    intro: 'Free engineering rules for teams that write code with Claude Code, from architecture and tests to security and releases. Rules are named by the damage they prevent. A short main file loads in every session, and lists of the other rules load with the code they apply to.',
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+  },
 ];
 
 // The /crm/ page and the CRM section on the home page.

@@ -65,6 +65,12 @@ https://github.com/yurievyuri/website-editorial-rules
 
 Free writing rules and a Claude Code plugin for articles, landing pages and social posts: fact-checking, SEO, GEO, AEO and localization. They work with any AI model or without one.
 
+### Claude Starter: CLAUDE.md rules for Claude Code
+
+https://github.com/yurievyuri/claude-starter
+
+Free engineering rules for teams that write code with Claude Code, from architecture and tests to security and releases. Rules are named by the damage they prevent. A short main file loads in every session, and lists of the other rules load with the code they apply to.
+
 ## CRM development and integration
 
 Yura Yurev has worked on CRM systems for more than 10 years as a developer and, before that, on the business side of implementing them. An MBA and years in management roles mean the work starts from the sales and service process, and the code follows.

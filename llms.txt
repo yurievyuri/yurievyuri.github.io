@@ -21,6 +21,7 @@ The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next
 ## Open source
 
 - [Editorial rules for website texts](https://github.com/yurievyuri/website-editorial-rules): Free writing rules and a Claude Code plugin for articles, landing pages and social posts: fact-checking, SEO, GEO, AEO and localization. They work with any AI model or without one.
+- [Claude Starter](https://github.com/yurievyuri/claude-starter): Free engineering rules for teams that write code with Claude Code, from architecture and tests to security and releases. Rules are named by the damage they prevent. A short main file loads in every session, and lists of the other rules load with the code they apply to.
 
 ## Skills
 
