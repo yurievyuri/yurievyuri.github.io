@@ -36,7 +36,7 @@ measurable value.
 | **Testing** | PHPUnit · Pest · Playwright (e2e) · Architecture tests · Mutation · Property-based · Contract tests · X-Debug |
 | **E-commerce & SEO** | Stripe · WhatsApp Business API (Twilio) · Technical SEO · schema.org/JSON-LD · AEO/GEO · llms.txt · Google Merchant Center |
 | **Practices** | OOP · SOLID · DDD · ORM · TDD · CI/CD · Refactoring · Legacy modernisation · Blue/Green · REST API · Agile/Scrum |
-| **AI & LLM** | LLM integration · MCP servers · Multi-provider model routing · AI planning, review & verification (Claude Code, Codex) |
+| **AI & LLM** | RAG (embeddings, pgvector, hybrid search) · LLM integration · MCP servers · Multi-provider model routing · AI planning, review & verification (Claude Code, Codex) |
 
 ## Selected experience
 

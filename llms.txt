@@ -2,7 +2,7 @@
 
 > Yura Yurev is a senior full-stack engineer and CRM specialist based in London, UK, with 10+ years of experience building CRM platforms, fitting them into how a business works, and connecting them with telephony, messaging, ERP and back-office systems for organisations across the US, UAE and UK.
 
-The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next.js), Go and AWS. Recent work centres on AI products: MCP servers, LLM integration and multi-provider model routing. An MBA and an economics degree back the engineering with a business view.
+The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next.js), Go and AWS. Recent work centres on AI products: RAG (retrieval-augmented generation), MCP servers, LLM integration and multi-provider model routing. An MBA and an economics degree back the engineering with a business view.
 
 ## Pages
 
@@ -34,7 +34,7 @@ The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next
 - Testing: PHPUnit, Pest, Playwright (e2e), Architecture tests, Mutation, Property-based, Contract tests, X-Debug
 - E-commerce & SEO: Stripe, WhatsApp Business API (Twilio), Technical SEO, schema.org/JSON-LD, AEO/GEO, llms.txt, Google Merchant Center
 - Practices: OOP, SOLID, DDD, ORM, TDD, CI/CD, Refactoring, Legacy modernisation, Blue/Green, REST API, Agile/Scrum
-- AI & LLM: LLM integration, MCP servers, Multi-provider model routing, AI planning, review & verification (Claude Code, Codex)
+- AI & LLM: RAG (embeddings, pgvector, hybrid search), LLM integration, MCP servers, Multi-provider model routing, AI planning, review & verification (Claude Code, Codex)
 
 ## Optional
 

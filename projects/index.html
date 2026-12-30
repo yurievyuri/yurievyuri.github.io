@@ -35,7 +35,7 @@
    "@id": "https://yurev.uk/projects/",
    "url": "https://yurev.uk/projects/",
    "name": "Projects by Yura Yurev",
-   "dateModified": "2026-12-29",
+   "dateModified": "2026-12-30",
    "isPartOf": {
     "@id": "https://yurev.uk/#website"
    },
@@ -137,6 +137,7 @@
     "Business process automation",
     "1C ERP",
     "Asterisk telephony",
+    "Retrieval-augmented generation (RAG)",
     "Model Context Protocol (MCP)",
     "LLM integration",
     "Legacy modernisation",
@@ -168,7 +169,7 @@
    "creator": {
     "@id": "https://yurev.uk/#me"
    },
-   "keywords": "Laravel, pgvector, AI"
+   "keywords": "Laravel, pgvector, RAG"
   },
   {
    "@type": "WebSite",
@@ -255,6 +256,7 @@
 <ul>
   <li>MCP server built from scratch: about 70 tools behind access control and a versioned contract, with a consent-scoped coach mode.</li>
   <li>Model-routing layer with provider failover, a model per task, budgets, bring-your-own-key and a redacted call log.</li>
+  <li>Answers grounded in the athlete's own data: the assistant retrieves workouts, sleep and recovery through tools at question time.</li>
   <li>Session reviews scored by a second model, and training hypotheses checked against the athlete's own data.</li>
   <li>Workouts generated in Garmin's format and pushed to the device only after the athlete confirms.</li>
   <li>About 16,000 automated tests, mutation testing and a live run before every release.</li>
@@ -265,12 +267,14 @@
 <h2>Novella: EU legislation monitoring platform</h2>
 <p>Novella tracks the laws of European Union countries and how EU directives are put into them. It keeps every edition of a document, translates it and shows what changed. It is made for compliance specialists, lawyers and companies working in several EU countries.</p>
 <ul>
-  <li>AI in the document pipeline: translation, semantic search, and links between documents checked by AI with quoted evidence.</li>
+  <li>RAG pipeline over EU legislation: keyword and vector search (pgvector) finds the relevant articles, also across languages, and an LLM checks links between documents with quoted evidence.</li>
+  <li>Retrieval checked by a test: across 40 questions in English and Russian against Spanish law, the right article was in the top 5 every time.</li>
+  <li>AI translation of documents.</li>
   <li>Built single-handedly, from first commit to working production in 3 months, on Laravel 13, PostgreSQL with pgvector and Filament.</li>
   <li>Architecture boundaries enforced by automated tests rather than agreements.</li>
   <li>Unit, property-based, mutation, integration and contract tests chosen by risk zone.</li>
 </ul>
-<p class="meta">Own product, since September 2026 · Laravel, pgvector, AI · <a href="https://novella.observer/">novella.observer</a></p>
+<p class="meta">Own product, since September 2026 · Laravel, pgvector, RAG · <a href="https://novella.observer/">novella.observer</a></p>
 </section>
 <section id="specchietto">
 <h2>Specchietto.store: Car mirror store with a WhatsApp AI assistant</h2>
@@ -293,7 +297,7 @@
 <p>Free engineering rules for teams that write code with Claude Code, from architecture and tests to security and releases. Rules are named by the damage they prevent. A short main file loads in every session, and lists of the other rules load with the code they apply to.</p>
 <p class="meta">Open source · <a href="https://github.com/yurievyuri/claude-starter">GitHub</a></p>
 </section>
-<footer class="doc-foot">Updated <time datetime="2026-12-29">29 December 2026</time> · <a rel="me" href="https://www.linkedin.com/in/yura-yurev-67a685182/">LinkedIn</a> · <a rel="me" href="https://github.com/yurievyuri">GitHub</a></footer>
+<footer class="doc-foot">Updated <time datetime="2026-12-30">30 December 2026</time> · <a rel="me" href="https://www.linkedin.com/in/yura-yurev-67a685182/">LinkedIn</a> · <a rel="me" href="https://github.com/yurievyuri">GitHub</a></footer>
 </main>
 </body>
 </html>
