@@ -5,7 +5,7 @@
 
 export const site = {
   url: 'https://yurev.uk',
-  updated: '2026-12-29',               // bump when the content changes
+  updated: '2026-12-30',               // bump when the content changes
   pdf: '/cv_yura_yurev_2026.pdf',
 };
 
@@ -17,7 +17,7 @@ export const person = {
   linkedin: 'https://www.linkedin.com/in/yura-yurev-67a685182/',
   github: 'https://github.com/yurievyuri',
   summary: 'Yura Yurev is a senior full-stack engineer and CRM specialist based in London, UK, with 10+ years of experience building CRM platforms, fitting them into how a business works, and connecting them with telephony, messaging, ERP and back-office systems for organisations across the US, UAE and UK.',
-  detail: 'The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next.js), Go and AWS. Recent work centres on AI products: MCP servers, LLM integration and multi-provider model routing. An MBA and an economics degree back the engineering with a business view.',
+  detail: 'The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next.js), Go and AWS. Recent work centres on AI products: RAG (retrieval-augmented generation), MCP servers, LLM integration and multi-provider model routing. An MBA and an economics degree back the engineering with a business view.',
   facts: [
     ['Name', 'Yura Yurev, also spelled Yuri Yuriev; in Russian, Юрий Юрьев'],
     ['Role', 'Senior Full-Stack Engineer'],
@@ -29,7 +29,7 @@ export const person = {
     ['Own products', 'Sport Adviser, Novella'],
     ['Languages', 'English (full working proficiency), Russian (native)'],
   ],
-  knowsAbout: ['PHP', 'Symfony', 'Laravel', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Go', 'Amazon Web Services', 'Bitrix24', 'Customer relationship management (CRM)', 'CRM development', 'CRM integration', 'Business process automation', '1C ERP', 'Asterisk telephony', 'Model Context Protocol (MCP)', 'LLM integration', 'Legacy modernisation', 'Domain-Driven Design', 'Technical SEO'],
+  knowsAbout: ['PHP', 'Symfony', 'Laravel', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Go', 'Amazon Web Services', 'Bitrix24', 'Customer relationship management (CRM)', 'CRM development', 'CRM integration', 'Business process automation', '1C ERP', 'Asterisk telephony', 'Retrieval-augmented generation (RAG)', 'Model Context Protocol (MCP)', 'LLM integration', 'Legacy modernisation', 'Domain-Driven Design', 'Technical SEO'],
 };
 
 export const projects = [
@@ -42,6 +42,7 @@ export const projects = [
     points: [
       'MCP server built from scratch: about 70 tools behind access control and a versioned contract, with a consent-scoped coach mode.',
       'Model-routing layer with provider failover, a model per task, budgets, bring-your-own-key and a redacted call log.',
+      'Answers grounded in the athlete\'s own data: the assistant retrieves workouts, sleep and recovery through tools at question time.',
       'Session reviews scored by a second model, and training hypotheses checked against the athlete\'s own data.',
       'Workouts generated in Garmin\'s format and pushed to the device only after the athlete confirms.',
       'About 16,000 automated tests, mutation testing and a live run before every release.',
@@ -51,10 +52,12 @@ export const projects = [
     id: 'novella', name: 'Novella', url: 'https://novella.observer/', domain: 'novella.observer',
     kind: 'Own product, since September 2026', what: 'EU legislation monitoring platform',
     short: 'EU legislation monitoring: a library of laws with every edition archived, translation and a view of what changed',
-    tags: ['Laravel', 'pgvector', 'AI'],
+    tags: ['Laravel', 'pgvector', 'RAG'],
     intro: 'Novella tracks the laws of European Union countries and how EU directives are put into them. It keeps every edition of a document, translates it and shows what changed. It is made for compliance specialists, lawyers and companies working in several EU countries.',
     points: [
-      'AI in the document pipeline: translation, semantic search, and links between documents checked by AI with quoted evidence.',
+      'RAG pipeline over EU legislation: keyword and vector search (pgvector) finds the relevant articles, also across languages, and an LLM checks links between documents with quoted evidence.',
+      'Retrieval checked by a test: across 40 questions in English and Russian against Spanish law, the right article was in the top 5 every time.',
+      'AI translation of documents.',
       'Built single-handedly, from first commit to working production in 3 months, on Laravel 13, PostgreSQL with pgvector and Filament.',
       'Architecture boundaries enforced by automated tests rather than agreements.',
       'Unit, property-based, mutation, integration and contract tests chosen by risk zone.',
@@ -124,7 +127,7 @@ export const skills = [
   ['Testing', ['PHPUnit', 'Pest', 'Playwright (e2e)', 'Architecture tests', 'Mutation', 'Property-based', 'Contract tests', 'X-Debug']],
   ['E-commerce & SEO', ['Stripe', 'WhatsApp Business API (Twilio)', 'Technical SEO', 'schema.org/JSON-LD', 'AEO/GEO', 'llms.txt', 'Google Merchant Center']],
   ['Practices', ['OOP', 'SOLID', 'DDD', 'ORM', 'TDD', 'CI/CD', 'Refactoring', 'Legacy modernisation', 'Blue/Green', 'REST API', 'Agile/Scrum']],
-  ['AI & LLM', ['LLM integration', 'MCP servers', 'Multi-provider model routing', 'AI planning, review & verification (Claude Code, Codex)']],
+  ['AI & LLM', ['RAG (embeddings, pgvector, hybrid search)', 'LLM integration', 'MCP servers', 'Multi-provider model routing', 'AI planning, review & verification (Claude Code, Codex)']],
 ];
 
 export const experience = [
@@ -202,6 +205,7 @@ export const faq = [
   ['What CRM experience does Yura Yurev have?', 'More than 10 years of CRM development since 2015, after CRM and ERP implementation work that began in 2009. It covers custom CRM modules, telephony, WhatsApp Business, lead generation, ERP exchange and business-process automation for companies in currency exchange, real estate, medical supply and home care.'],
   ['Does Yura Yurev work with Bitrix24?', 'Yes. Bitrix24 is part of the core skill set, and the first 1C-Bitrix projects date from the 2009 to 2015 period. The approach is upgrade-safe: custom modules and supported APIs instead of changes to the vendor core.'],
   ['Which AI products has Yura Yurev built?', 'Sport Adviser (sportadviser.co.uk), a Garmin MCP server for AI assistants; Novella (novella.observer), an EU legislation monitoring platform; and the WhatsApp AI assistant of Specchietto.store, a car mirror store in Italy built for Tutto Per Quattro.'],
+  ['Does Yura Yurev have experience with RAG?', 'Yes. Novella searches EU legislation by keywords and by meaning, then passes the retrieved passages to an LLM that checks links between documents and quotes its evidence.'],
   ['Does Yura Yurev have experience with MCP servers?', 'Yes. The MCP server behind Sport Adviser was built from scratch in Laravel and PHP. It has about 70 tools, access control, a versioned contract and a consent-scoped coach mode.'],
   ['Where is Yura Yurev based, and is remote work possible?', 'Yura Yurev lives in London, UK, and has worked remotely with companies in the US, the UAE and Italy.'],
   ['Is Yura Yurev available for work?', 'Yes, for senior full-stack and backend roles. The quickest way to get in touch is LinkedIn (yurev.uk/in); phone and email are in the PDF CV and under the contacts command in the terminal.'],

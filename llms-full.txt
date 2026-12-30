@@ -2,9 +2,9 @@
 
 > Yura Yurev is a senior full-stack engineer and CRM specialist based in London, UK, with 10+ years of experience building CRM platforms, fitting them into how a business works, and connecting them with telephony, messaging, ERP and back-office systems for organisations across the US, UAE and UK.
 
-The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next.js), Go and AWS. Recent work centres on AI products: MCP servers, LLM integration and multi-provider model routing. An MBA and an economics degree back the engineering with a business view.
+The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next.js), Go and AWS. Recent work centres on AI products: RAG (retrieval-augmented generation), MCP servers, LLM integration and multi-provider model routing. An MBA and an economics degree back the engineering with a business view.
 
-Source: https://yurev.uk/ · Updated: 2026-12-29
+Source: https://yurev.uk/ · Updated: 2026-12-30
 
 ## Key facts
 
@@ -29,6 +29,7 @@ Sport Adviser is an MCP server that connects Garmin data to ChatGPT, Claude, Gem
 
 - MCP server built from scratch: about 70 tools behind access control and a versioned contract, with a consent-scoped coach mode.
 - Model-routing layer with provider failover, a model per task, budgets, bring-your-own-key and a redacted call log.
+- Answers grounded in the athlete's own data: the assistant retrieves workouts, sleep and recovery through tools at question time.
 - Session reviews scored by a second model, and training hypotheses checked against the athlete's own data.
 - Workouts generated in Garmin's format and pushed to the device only after the athlete confirms.
 - About 16,000 automated tests, mutation testing and a live run before every release.
@@ -36,11 +37,13 @@ Sport Adviser is an MCP server that connects Garmin data to ChatGPT, Claude, Gem
 ### Novella: EU legislation monitoring platform
 
 https://novella.observer/
-Own product, since September 2026. Stack: Laravel, pgvector, AI.
+Own product, since September 2026. Stack: Laravel, pgvector, RAG.
 
 Novella tracks the laws of European Union countries and how EU directives are put into them. It keeps every edition of a document, translates it and shows what changed. It is made for compliance specialists, lawyers and companies working in several EU countries.
 
-- AI in the document pipeline: translation, semantic search, and links between documents checked by AI with quoted evidence.
+- RAG pipeline over EU legislation: keyword and vector search (pgvector) finds the relevant articles, also across languages, and an LLM checks links between documents with quoted evidence.
+- Retrieval checked by a test: across 40 questions in English and Russian against Spanish law, the right article was in the top 5 every time.
+- AI translation of documents.
 - Built single-handedly, from first commit to working production in 3 months, on Laravel 13, PostgreSQL with pgvector and Filament.
 - Architecture boundaries enforced by automated tests rather than agreements.
 - Unit, property-based, mutation, integration and contract tests chosen by risk zone.
@@ -177,7 +180,7 @@ Jul 2015 – Oct 2018, Moscow, Russia
 - Testing: PHPUnit, Pest, Playwright (e2e), Architecture tests, Mutation, Property-based, Contract tests, X-Debug
 - E-commerce & SEO: Stripe, WhatsApp Business API (Twilio), Technical SEO, schema.org/JSON-LD, AEO/GEO, llms.txt, Google Merchant Center
 - Practices: OOP, SOLID, DDD, ORM, TDD, CI/CD, Refactoring, Legacy modernisation, Blue/Green, REST API, Agile/Scrum
-- AI & LLM: LLM integration, MCP servers, Multi-provider model routing, AI planning, review & verification (Claude Code, Codex)
+- AI & LLM: RAG (embeddings, pgvector, hybrid search), LLM integration, MCP servers, Multi-provider model routing, AI planning, review & verification (Claude Code, Codex)
 
 ## Education
 
@@ -206,6 +209,10 @@ Yes. Bitrix24 is part of the core skill set, and the first 1C-Bitrix projects da
 ### Which AI products has Yura Yurev built?
 
 Sport Adviser (sportadviser.co.uk), a Garmin MCP server for AI assistants; Novella (novella.observer), an EU legislation monitoring platform; and the WhatsApp AI assistant of Specchietto.store, a car mirror store in Italy built for Tutto Per Quattro.
+
+### Does Yura Yurev have experience with RAG?
+
+Yes. Novella searches EU legislation by keywords and by meaning, then passes the retrieved passages to an LLM that checks links between documents and quotes its evidence.
 
 ### Does Yura Yurev have experience with MCP servers?
 
