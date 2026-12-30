@@ -2,8 +2,8 @@
 <p align="center"><strong>Senior Full-Stack Engineer</strong> · London, SE22 · 10+ years</p>
 <p align="center">
   <a href="https://yurev.uk">yurev.uk</a> ·
-  <a href="mailto:yurievyuri@live.com">yurievyuri@live.com</a> ·
-  <a href="https://bit.ly/4yxdtE5">LinkedIn</a> ·
+  <a href="mailto:mail@yurev.uk">mail@yurev.uk</a> ·
+  <a href="https://www.linkedin.com/in/yura-yurev-67a685182/">LinkedIn</a> ·
   <a href="./cv_yura_yurev_2026.pdf">Download CV (PDF)</a>
 </p>
 
@@ -59,6 +59,13 @@ measurable value.
 - [Novella](https://novella.observer/): EU legislation monitoring: a library of laws with every edition archived, translation and a view of what changed.
 - [Specchietto.store](https://specchietto.store/): Online store for car mirrors in Italy with a WhatsApp sales channel: an AI assistant identifies the car and matches the right part.
 
+## Open source
+
+- [Editorial rules for website texts](https://github.com/yurievyuri/website-editorial-rules): Free writing rules and a Claude Code plugin for articles, landing pages and social posts: fact-checking, SEO, GEO, AEO and localization. They work with any AI model or without one.
+- [Claude Starter](https://github.com/yurievyuri/claude-starter): Free engineering rules for teams that write code with Claude Code, from architecture and tests to security and releases. Rules are named by the damage they prevent. A short main file loads in every session, and lists of the other rules load with the code they apply to.
+- [PHP address parser](https://github.com/yurievyuri/php-address-parser): A PHP library that splits free-form postal addresses, typed by people, into street lines, city, postcode and country. Rules do the work first; libpostal or an LLM is asked only when something is still wrong.
+- [MacProxy](https://github.com/yurievyuri/macproxy): A local HTTP gateway that lets several apps and AI agents share the Calendar and Reminders of one Mac. Each gets its own key and permissions and can delete only its own records.
+
 ## Education
 
 - **MBA** — Moscow International Higher Business School (MIRBIS)
@@ -101,7 +108,7 @@ styles.css                 Terminal + readable page styles
 src/content.mjs            Texts: profile, projects, skills, experience, FAQ — edit here
 src/app.js                 Terminal UI
 scripts/build-pages.mjs    Generates the HTML pages, JSON-LD, sitemap and llms files
-scripts/indexnow.mjs       Notifies Bing/Yandex after a deploy (npm run indexnow)
+scripts/indexnow.mjs       Notifies Bing/Yandex after every deploy (run by CI)
 dist/app.js                Built bundle (ES5 + polyfills, minified, obfuscated) — generated
 cv_yura_yurev_2026.pdf      CV served by the `cv` command
 projects/, crm/, cv/       Static pages — generated

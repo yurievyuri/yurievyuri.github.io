@@ -4,7 +4,7 @@
 
 The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next.js), Go and AWS. Recent work centres on AI products: MCP servers, LLM integration and multi-provider model routing. An MBA and an economics degree back the engineering with a business view.
 
-Source: https://yurev.uk/ · Updated: 2026-12-29
+Source: https://yurev.uk/ · Updated: 2026-12-30
 
 ## Key facts
 
@@ -70,6 +70,18 @@ Free writing rules and a Claude Code plugin for articles, landing pages and soci
 https://github.com/yurievyuri/claude-starter
 
 Free engineering rules for teams that write code with Claude Code, from architecture and tests to security and releases. Rules are named by the damage they prevent. A short main file loads in every session, and lists of the other rules load with the code they apply to.
+
+### PHP address parser: postal addresses into structured fields
+
+https://github.com/yurievyuri/php-address-parser
+
+A PHP library that splits free-form postal addresses, typed by people, into street lines, city, postcode and country. Rules do the work first; libpostal or an LLM is asked only when something is still wrong.
+
+### MacProxy: shared access to Calendar and Reminders on a Mac
+
+https://github.com/yurievyuri/macproxy
+
+A local HTTP gateway that lets several apps and AI agents share the Calendar and Reminders of one Mac. Each gets its own key and permissions and can delete only its own records.
 
 ## CRM development and integration
 

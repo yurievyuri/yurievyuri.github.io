@@ -5,7 +5,7 @@
 
 export const site = {
   url: 'https://yurev.uk',
-  updated: '2026-12-29',               // bump when the content changes
+  updated: '2026-12-30',               // bump when the content changes
   pdf: '/cv_yura_yurev_2026.pdf',
 };
 
@@ -37,7 +37,7 @@ export const projects = [
     id: 'sport-adviser', name: 'Sport Adviser', url: 'https://sportadviser.co.uk/', domain: 'sportadviser.co.uk',
     kind: 'Own product', what: 'Garmin MCP server for AI assistants',
     short: 'Garmin data for your AI assistant: an MCP server that reads workouts, sleep and recovery and sends workouts to the watch; web portal and Telegram bot',
-    tags: ['Laravel', 'MCP', 'LLM'],
+    tags: ['Laravel', 'MCP', 'LLM'], sameAs: ['https://github.com/yurievyuri/garmin-mcp-server'],
     intro: 'Sport Adviser is an MCP server that connects Garmin data to ChatGPT, Claude, Gemini and other AI assistants. Athletes and coaches ask about workouts, sleep and recovery, and send new workouts to the watch.',
     points: [
       'MCP server built from scratch: about 70 tools behind access control and a versioned contract, with a consent-scoped coach mode.',
@@ -88,6 +88,18 @@ export const openSource = [
     what: 'CLAUDE.md rules for Claude Code',
     intro: 'Free engineering rules for teams that write code with Claude Code, from architecture and tests to security and releases. Rules are named by the damage they prevent. A short main file loads in every session, and lists of the other rules load with the code they apply to.',
     license: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  {
+    id: 'php-address-parser', name: 'PHP address parser', url: 'https://github.com/yurievyuri/php-address-parser',
+    what: 'postal addresses into structured fields',
+    intro: 'A PHP library that splits free-form postal addresses, typed by people, into street lines, city, postcode and country. Rules do the work first; libpostal or an LLM is asked only when something is still wrong.',
+    license: 'https://opensource.org/license/mit', code: 'PHP',
+  },
+  {
+    id: 'macproxy', name: 'MacProxy', url: 'https://github.com/yurievyuri/macproxy',
+    what: 'shared access to Calendar and Reminders on a Mac',
+    intro: 'A local HTTP gateway that lets several apps and AI agents share the Calendar and Reminders of one Mac. Each gets its own key and permissions and can delete only its own records.',
+    license: 'https://opensource.org/license/mit', code: 'Swift',
   },
 ];
 

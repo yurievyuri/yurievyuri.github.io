@@ -24,7 +24,7 @@ const personLd = {
 const websiteLd = { '@type': 'WebSite', '@id': `${U}/#website`, url: `${U}/`, name: person.name, inLanguage: 'en', author: ME };
 const projectLd = projects.map((p) => ({
   '@type': 'WebSite', '@id': `${U}/projects/#${p.id}`, name: p.name, url: p.url, description: p.intro,
-  creator: ME, keywords: p.tags.join(', '),
+  creator: ME, keywords: p.tags.join(', '), sameAs: p.sameAs,
 }));
 const crumbs = (name, path) => ({
   '@type': 'BreadcrumbList',
@@ -36,7 +36,8 @@ const crumbs = (name, path) => ({
 
 /* ---------- shared HTML ---------- */
 const openLd = openSource.map((o) => ({
-  '@type': 'CreativeWork', '@id': `${U}/projects/#${o.id}`, name: o.name, url: o.url, description: o.intro, author: ME, license: o.license,
+  ...(o.code ? { '@type': 'SoftwareSourceCode', programmingLanguage: o.code, codeRepository: o.url } : { '@type': 'CreativeWork' }),
+  '@id': `${U}/projects/#${o.id}`, name: o.name, url: o.url, description: o.intro, author: ME, license: o.license,
 }));
 const nav = (current) => '<nav class="doc-nav" aria-label="Pages">' + [['/', 'Home'], ['/projects/', 'Projects'], ['/crm/', 'CRM'], ['/cv/', 'CV'], [site.pdf, 'PDF']]
   .map(([href, t]) => (href === current ? `<span aria-current="page">${t}</span>` : `<a href="${href}">${t}</a>`)).join(' ') + '</nav>';
@@ -291,5 +292,6 @@ let readme = readFileSync('README.md', 'utf8');
 const block = (re, body) => { if (!re.test(readme)) throw new Error(`README.md: ${re} not found`); readme = readme.replace(re, () => body); };
 block(/\| Area \| Tools \|\n(\|.*\n)+/, `| Area | Tools |\n|------|-------|\n${skills.map(([k, v]) => `| **${k}** | ${v.join(' · ')} |\n`).join('')}`);
 block(/## Projects\n\n(- .*\n)+/, `## Projects\n\n${projects.map((p) => `- [${p.name}](${p.url}): ${cap(p.short)}\n`).join('')}`);
+block(/## Open source\n\n(- .*\n)+/, `## Open source\n\n${openSource.map((o) => `- [${o.name}](${o.url}): ${o.intro}\n`).join('')}`);
 writeFileSync('README.md', readme);
 console.log('pages, sitemap and llms files generated');
