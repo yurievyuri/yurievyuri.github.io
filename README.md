@@ -2,9 +2,9 @@
 <p align="center"><strong>Senior Full-Stack Engineer</strong> · London, SE22 · 10+ years</p>
 <p align="center">
   <a href="https://yurev.uk">yurev.uk</a> ·
-  <a href="mailto:yurievyuri@live.com">yurievyuri@live.com</a> ·
-  <a href="https://bit.ly/4yxdtE5">LinkedIn</a> ·
-  <a href="./cv_yura_yurev_2027.pdf">Download CV (PDF)</a>
+  <a href="mailto:mail@yurev.uk">mail@yurev.uk</a> ·
+  <a href="https://www.linkedin.com/in/yura-yurev-67a685182/">LinkedIn</a> ·
+  <a href="./cv_yura_yurev_2027.pdf">Download CV 2027 (PDF)</a>
 </p>
 
 <p align="center"><em>This repository is my business card — an interactive terminal you can actually type into.</em><br>
@@ -14,14 +14,9 @@
 
 ## Profile
 
-Senior full-stack developer with 10+ years designing and building business-critical
-internal web applications — CRM platforms, dashboards, back-office systems and third-party
-integrations for organisations across the **US, UAE and UK**. Fluent across the modern
-stack — PHP (Symfony), JavaScript (React/Next.js), AWS and CI/CD — with a strong track
-record modernising legacy applications and turning complex, evolving requirements into
-scalable, reliable, maintainable software. A background spanning both business and
-engineering means I translate business needs into robust technical solutions that deliver
-measurable value.
+I’m a London-based software engineer with over 10 years of experience in PHP and JavaScript. I modernise existing applications with Symfony, build React dashboards and run services on AWS. My independent Laravel projects cover European legislation, sports analytics and e-commerce.
+
+[Read my full work history](https://yurev.uk/cv/) or type `cv` in the terminal to download the two-page PDF.
 
 ## Skills
 
@@ -40,18 +35,10 @@ measurable value.
 
 ## Selected experience
 
-- **Telephony & integrations** — rebuilt company telephony end-to-end (Asterisk + PBX) into
-  a unified in-house app; integrated WhatsApp Business via the Twilio API with template &
-  24-hour-window compliance; two-way CRM↔Ontraport sync.
-- **Architecture & modernisation** — established Symfony as the CRM core (DI, queues,
-  service layer), replacing procedural code with tested modules; built a custom job queue
-  in pure PHP on Redis plus a task-queue + RPA module.
-- **Cloud & DevOps** — migrated core systems to AWS (EC2, RDS, SQS, EventBridge, CloudWatch)
-  with zero-downtime blue/green releases on GitLab CI; Go service on AWS Lambda automating
-  cross-system file transfers.
-- **Frontend & leadership** — built a standalone React/Next.js dashboard (TypeScript, MUI)
-  with real-time KPIs used across a 500-person company; led a team of 4 developers and
-  designers.
+- **Currency Solutions, London.** I introduced Symfony into a procedural PHP platform, mentored two developers and added distributed tracing with OpenTelemetry and Grafana.
+- **CS Phone.** I moved all calling features out of the CRM into a desktop app for Windows, macOS and Linux. I built CS Phone with Electron and WebRTC and redesigned the interface from scratch. I also rebuilt the Asterisk phone system and connected call routing to customer records.
+- **AWS and delivery.** I used Step Functions to cut test server setup from over an hour to about 10 minutes. I set up blue/green releases without downtime at Currency Solutions and Provident Estate, and built a Go service on AWS Lambda to automate file transfers at Currency Solutions.
+- **Provident Estate, Dubai.** In a part-time role, I led a team of four developers and designers and built a real-time KPI dashboard in React, Next.js and TypeScript for a company of 500 people.
 
 ## Projects
 
@@ -59,12 +46,13 @@ measurable value.
 - [Novella](https://novella.observer/): EU legislation monitoring: a library of laws with every edition archived, translation and a view of what changed.
 - [Specchietto.store](https://specchietto.store/): Online store for car mirrors in Italy with a WhatsApp sales channel: an AI assistant identifies the car and matches the right part.
 
+Sport Adviser exposes around 70 MCP tools. For Novella, I built a multilingual RAG pipeline that combines keyword and vector search in PostgreSQL with pgvector. The Specchietto.store catalogue includes vehicle compatibility data for around 7,700 parts, extracted with language models and checked by people.
+
 ## Education
 
 - **MBA** — Moscow International Higher Business School (MIRBIS)
 - **BA**, Public & Business Administration — RANEPA
 - **BSc**, Economics — Saratov Socio-Economic Institute (Plekhanov)
-- Project Management with Oracle Primavera P6
 
 <br>
 
