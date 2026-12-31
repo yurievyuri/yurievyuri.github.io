@@ -4,7 +4,7 @@
   <a href="https://yurev.uk">yurev.uk</a> ·
   <a href="mailto:yurievyuri@live.com">yurievyuri@live.com</a> ·
   <a href="https://bit.ly/4yxdtE5">LinkedIn</a> ·
-  <a href="./cv_yura_yurev_2026.pdf">Download CV (PDF)</a>
+  <a href="./cv_yura_yurev_2027.pdf">Download CV (PDF)</a>
 </p>
 
 <p align="center"><em>This repository is my business card — an interactive terminal you can actually type into.</em><br>
@@ -103,7 +103,7 @@ src/app.js                 Terminal UI
 scripts/build-pages.mjs    Generates the HTML pages, JSON-LD, sitemap and llms files
 scripts/indexnow.mjs       Notifies Bing/Yandex after a deploy (npm run indexnow)
 dist/app.js                Built bundle (ES5 + polyfills, minified, obfuscated) — generated
-cv_yura_yurev_2026.pdf      CV served by the `cv` command
+cv_yura_yurev_2027.pdf      CV served by the `cv` command
 projects/, crm/, cv/       Static pages — generated
 sitemap.xml, llms*.txt     For search engines and AI assistants — generated
 CNAME                      Custom domain for GitHub Pages (yurev.uk)

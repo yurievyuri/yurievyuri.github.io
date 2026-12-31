@@ -38,6 +38,6 @@ The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next
 
 ## Optional
 
-- [CV as PDF](https://yurev.uk/cv_yura_yurev_2026.pdf)
+- [CV as PDF](https://yurev.uk/cv_yura_yurev_2027.pdf)
 - [LinkedIn](https://www.linkedin.com/in/yura-yurev-67a685182/)
 - [GitHub](https://github.com/yurievyuri)

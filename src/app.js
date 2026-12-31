@@ -1,4 +1,4 @@
-import { projects, skills } from './content.mjs';
+import { projects, skills, site } from './content.mjs';
 
 const h = React.createElement;
 
@@ -626,7 +626,7 @@ class TerminalCard extends React.Component {
       b("Two-way CRM↔Ontraport sync; Facebook lead-gen via Zapier hooks and a custom REST layer."),
       grp('architecture & modernisation'),
       b("Established Symfony as the CRM core — dependency injection, queues, a structured service layer; replaced procedural code with testable modules (PHPUnit, X-Debug)."),
-      b("Replaced years of kernel-level hacks with supported, upgrade-safe code across multiple platforms."),
+      b("Replaced fragile core customisations with upgrade-safe PHP code."),
       b("Built a custom job queue in pure PHP on Redis, plus a task-queue + RPA module automating back-office processes."),
       grp('cloud & devops'),
       b("Migrated core systems to AWS (EC2, RDS, SQS, EventBridge, CloudWatch) with async processing and zero-downtime blue/green releases on GitLab CI."),
@@ -695,13 +695,13 @@ class TerminalCard extends React.Component {
     ];
   }
 
-  resumeFile = 'cv_yura_yurev_2026.pdf';
+  resumeFile = site.pdf;
 
   resumeLines() {
     return [
       { kind:'head', text:'resume' },
       { kind:'text', text:"Full CV as a PDF — one command, no forms." },
-      { kind:'link', text:'↓ download  Yura_Yurev_CV_2026.pdf', href: './' + this.resumeFile, download:'Yura_Yurev_CV_2026.pdf' },
+      { kind:'link', text:'↓ download  Yura_Yurev_CV_2027.pdf', href: this.resumeFile, download:'Yura_Yurev_CV_2027.pdf' },
       { kind:'link', text:'→ read it as a web page', href:'/cv/' },
       { kind:'dim', text:"or grab the highlights with `experience`, `skills` and `projects`." },
     ];

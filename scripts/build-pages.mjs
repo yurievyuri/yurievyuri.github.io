@@ -172,7 +172,7 @@ writeFileSync('cv/index.html', page({
 <p class="meta">Also spelled ${person.altNames.join(', ')}</p>
 <p class="lead">${person.role} · ${person.stack}</p>
 <p>${esc(person.summary)} ${esc(person.detail)}</p>
-<p><a href="${site.pdf}">Download the CV as PDF</a></p>
+<p><a href="${site.pdf}">Download CV 2027 (PDF)</a></p>
 <h2 id="experience">Experience</h2>
 ${experience.map((e) => `<h3>${esc(e.role)}, ${e.url ? `<a href="${e.url}">${esc(e.company)}</a>` : esc(e.company)}</h3>
 <p class="meta">${e.dates} · ${esc(e.place)}</p>

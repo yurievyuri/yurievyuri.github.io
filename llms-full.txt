@@ -4,7 +4,7 @@
 
 The core stack is PHP (Symfony, Laravel), JavaScript and TypeScript (React, Next.js), Go and AWS. Recent work centres on AI products: MCP servers, LLM integration and multi-provider model routing. An MBA and an economics degree back the engineering with a business view.
 
-Source: https://yurev.uk/ · Updated: 2026-12-29
+Source: https://yurev.uk/ · Updated: 2026-12-31
 
 ## Key facts
 
@@ -98,43 +98,42 @@ Industries:
 
 Jul 2023 – Present, London, UK
 
-- Rebuilt the company's telephony: re-engineered Asterisk and the PBX and joined calls, routing and customer records in one in-house platform.
-- Designed and built CS Phone, a cross-platform desktop softphone (Electron, WebRTC) with live CRM data on the call card.
-- Integrated WhatsApp Business into the CRM through the Twilio API, within template and 24-hour-window rules.
-- Established Symfony as the core of the CRM platform: dependency injection, queues and a structured service layer.
-- Migrated core systems to AWS with GitLab CI pipelines and zero-downtime blue/green deployments.
-- Developed a Go service on AWS Lambda that automates file transfers between systems.
-
-### Full-Stack Developer, Tutto Per Quattro
-
-Sep 2026 – Nov 2026, Turin, Italy (remote, side project)
-
-- Designed and built Specchietto.store single-handedly: a WhatsApp sales channel with an AI assistant and an online store for car mirrors.
+- Modernised a procedural PHP CRM by making Symfony its core framework. New features use tested services, dependency injection and queues.
+- Mentored two developers on the Symfony architecture and worked directly with the business on requirements.
+- Migrated core systems to AWS (EC2, RDS, SQS, EventBridge), centralising maintenance and backups. Implemented blue/green deployments through GitLab CI/CD, completing releases in minutes without downtime.
+- Automated the setup of servers for testing new features with AWS Step Functions. It takes about 10 minutes, down from more than an hour by hand.
+- Moved all calling features out of the CRM into CS Phone, a desktop app I built with Electron and WebRTC for Windows, macOS and Linux. I redesigned the interface from scratch. The app displays live customer records during calls and includes per-call media diagnostics and automatic updates.
+- Rebuilt the Asterisk phone system and linked call routing to customer records. More than 100 staff use the CRM and phone system.
+- Connected WhatsApp Business to the CRM through Twilio, so staff can manage client chats there and stay within WhatsApp’s template and 24-hour reply rules.
+- Managed production and staging environments and introduced a shared Docker Compose setup. Instrumented Symfony services with OpenTelemetry tracing in Grafana, structured logs (Monolog) and email and Telegram alerts.
+- Wrote a Go service on AWS Lambda that took over manual file transfers between systems.
 
 ### Team Lead / Senior Developer (part-time), Provident Estate
 
 Feb 2024 – Jun 2026, Dubai, UAE (remote)
 
-- Led a team of 4 developers and designers: code reviews, sprint planning and engineering standards.
-- Migrated the platform from DigitalOcean to AWS (EC2, RDS, SQS, CloudWatch) and set up blue/green releases.
-- Built a React/Next.js dashboard with real-time employee KPIs, used across a 500-person company.
-- Wrote Go tooling that turned slow manual setup of platform copies into a repeatable process.
+- Led a team of four developers and designers, ran sprint planning sessions, reviewed code and set engineering standards.
+- Built a React/Next.js dashboard in TypeScript, with its REST API, for live staff KPIs across a company of 500.
+- Migrated the platform from DigitalOcean to AWS (EC2, RDS, SQS) with automated backups. Blue/green releases put an end to deployment downtime.
+- Built a telemetry system that automatically routes logs and metrics from each application component to AWS CloudWatch.
+- Chose Symfony for new modules and built Go tooling to set up platform copies, replacing manual work.
 
 ### Full-Stack Developer (PHP/JS), ViDa Select
 
-May 2022 – May 2024, USA (remote)
+May 2022 – May 2024, USA (remote), part-time alongside Currency Solutions from Jul 2023
 
-- Replaced years of kernel-level hacks with supported, upgrade-safe code.
-- Built a task-queue module with RPA that automates back-office processes.
-- Set up two-way synchronisation between the CRM and Ontraport.
+- Replaced fragile core customisations with upgrade-safe PHP code.
+- Built a task queue that took over manual back-office work. Added command-line tools and tests to business processes that used to break silently.
+- Set up a two-way sync between the CRM and Ontraport, and connected Microsoft SQL Server data to the platform’s ORM.
 
 ### Full-Stack Developer (PHP/JS), Medical Solutions JSC
 
 Sep 2019 – May 2022, Moscow, Russia
 
-- Built a custom job queue in pure PHP on Redis.
-- Led the move to WhatsApp Business and the launch of a multilingual online store.
-- Connected the CRM with open-line messaging, the sales pipeline and the 1C ERP.
+- Led the move to WhatsApp Business: chat, broadcasts and CRM integration, with a JavaScript client and a PHP backend.
+- Managed the launch of a multilingual online store and cleared a large backlog of bugs.
+- Wrote a Redis job queue in plain PHP, so background work did not need a heavy framework.
+- Connected the CRM to the 1C ERP and built the sales pipeline from new lead to closed deal.
 
 ### IT Specialist (PHP/JS, project), All Heart Homecare Agency
 
